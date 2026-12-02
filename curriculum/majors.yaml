@@ -33,7 +33,7 @@
 # the outcomes behind it -> the evidence. A class listed here that the coverage
 # grid does not mark is NOT an error and must never be rendered as one: it means
 # the published map does not map that course, so the level below it is honestly
-# empty rather than invented. Today MIS 200 and OM 300 are the only classes
+# empty rather than invented. Today MIS 200, OM 300 and ST 260 are the only classes
 # anywhere in this file with a scored benchmark behind them; every other class in
 # every other major reads "not measured yet", which is the truth and is meant to
 # stay visible.
@@ -135,6 +135,24 @@ majors:
     class_source: core-only
     classes:
       - course: ST 260
+        # Title and credit hours are not restated, for the same reason as OM 300
+        # below: this major is `core-only`, and the slo.yaml coverage row already
+        # carries the catalog's title ("Statistical Data Analysis").
+        #
+        # ⚠ THE THIRD MEASURED CLASS. One family per test of the course (Tests 1-3
+        # and the cumulative final), each authored from that test's content areas
+        # (concepts and counts are in `tasks/st260-exams-mapping.md`). The same
+        # attribution rule as MIS 200 and OM 300 applies: results are filed by
+        # OUTCOME, so listing these is what keeps ST 260's score from being shown
+        # under AC 210, OM 300, FI 302 and the rest of the classes the map marks
+        # against SLO2 and SLO9. Each family is exactly one unit in
+        # `curriculum/units.yaml` (a partition, no family in two units); the final
+        # is the fourth unit.
+        task_families:
+          - st260-test1-data-probability
+          - st260-test2-distributions-clt
+          - st260-test3-inference-regression
+          - st260-final-cumulative
 
   - id: economics
     name: Economics

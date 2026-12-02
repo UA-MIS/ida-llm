@@ -1,0 +1,131 @@
+# rung 6: sampling distributions. Adds a CHAIN: standard error first, then an
+# interval or a probability built on it, so an error in the first step carries
+# through.
+version: 1
+id: st260-test2-distributions-clt/l6-sampling-distributions
+title: ST 260 Test 2 -- standard errors and Central Limit Theorem intervals and probabilities
+description: >
+  Seven items: the standard error of a sample mean and of a sample proportion,
+  the new standard error after the sample size changes, the lower end of the
+  middle-90% interval for a sample mean and the upper end of the middle-95%
+  interval for a sample proportion, and two probabilities about a sample mean
+  and a sample proportion. Every item meets the course's Central Limit Theorem
+  conditions and prints the z reference it needs. Tolerance 0.001; the nearest
+  wrong method is at least 0.00756 away.
+
+  Provenance: every scenario, data set, option and distractor was written for this
+  file. The skill targets derive from the course's Test 2 blueprint (ST 260,
+  Statistical Data Analysis), but no test or quiz stem, option, scenario, number
+  or answer key is reproduced, and no course asset is committed. No student work
+  and no textbook content.
+kind: verifiable
+domain: statistics
+system_prompt: >-
+  You are producing the answer key for an undergraduate introductory
+  business-statistics examination. Use exactly the convention, reference values
+  and rounding the item names. Put the final numeric answer alone on the last
+  line, with no units, no percent sign, no dollar sign, no label and no other
+  text on that line.
+scorer:
+  kind: numeric_match
+  tolerance: 0.001
+  normalisation:
+    take_last_line: true
+    strip: true
+    collapse_whitespace: true
+tags: [slo-benchmark, "slo:SLO2", "use-mode:capability", st260-test2-distributions-clt, st260, ladder-l6, statistics, sampling-distributions, central-limit-theorem, calculation, quantitative-literacy]
+samples:
+  - id: standard-error-mean
+    input: |-
+      The time customers spend in a hardware store has a population standard deviation
+      of 18.6 minutes. A random sample of 64 customers is taken. Find the standard
+      error of the sample mean, rounded to four decimal places.
+    # 18.6/sqrt(64).
+    # Key: 2.325 -> 2.3250
+    # Wrong (divide by n): 0.290625, 2.034 away (tol 0.001).
+    target: "2.3250"
+    metadata: { skill: standard-error, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: standard-error-proportion
+    input: |-
+      In a large city, 42% of commuters cycle at least once a week. A random sample of
+      250 commuters is taken. Find the standard error of the sample proportion.
+      Round to four decimal places.
+    # sqrt(.42*.58/250).
+    # Key: 0.03121538082 -> 0.0312
+    # Wrong (forgot sqrt): 0.0009744, 0.03024 away (tol 0.001).
+    # Wrong (sqrt(p/n)): 0.0409878, 0.009772 away (tol 0.001).
+    target: "0.0312"
+    metadata: { skill: standard-error, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: standard-error-new-sample-size
+    input: |-
+      For a sample mean based on a random sample of 40, the standard error is 6.0. If
+      the sample size is raised to 90 (the population is unchanged), what is the new
+      standard error? Round to four decimal places.
+    # 6 sqrt(40/90) = 4.
+    # Key: 4 -> 4.0000
+    # Wrong (ratio without root): 2.66667, 1.333 away (tol 0.001).
+    # Wrong (unchanged): 6, 2 away (tol 0.001).
+    target: "4.0000"
+    metadata: { skill: standard-error, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: sample-mean-interval-lower
+    input: |-
+      Reference value: z_0.95 = 1.6449 (so the middle 90% of a normal distribution
+      lies within 1.6449 standard deviations of its mean). Use it.
+
+      Monthly electricity use for households in a region has mean 1450 kWh and
+      standard deviation 240 kWh. A random sample of 36 households is taken. What is
+      the lower end of the interval that holds the middle 90% of possible sample
+      means? Round to four decimal places.
+    # SE = 40; 1450 - 1.6449*40.
+    # Key: 1384.204 -> 1384.2040
+    # Wrong (sigma not SE): 1055.22, 329 away (tol 0.001).
+    # Wrong (z_0.975): 1371.6, 12.6 away (tol 0.001).
+    target: "1384.2040"
+    metadata: { skill: clt-interval, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: sample-proportion-interval-upper
+    input: |-
+      Reference value: z_0.975 = 1.9600 (so the middle 95% of a normal
+      distribution lies within 1.9600 standard deviations of its mean). Use it.
+
+      In a large membership list, 36% of members prefer email reminders. A random
+      sample of 400 members is taken. What is the upper end of the interval that holds
+      the middle 95% of possible sample proportions? Round to four decimal places.
+    # SE = 0.024; 0.36 + 1.96*0.024.
+    # Key: 0.40704 -> 0.4070
+    # Wrong (z_0.95): 0.399478, 0.007562 away (tol 0.001).
+    target: "0.4070"
+    metadata: { skill: clt-interval, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: sample-mean-tail-probability
+    input: |-
+      Reference values (standard normal, Φ(z) = P(Z <= z)): Φ(0.25) = 0.5987, Φ(0.50) =
+      0.6915, Φ(0.75) = 0.7734, Φ(1.00) = 0.8413, Φ(1.25) = 0.8944, Φ(1.50) = 0.9332,
+      Φ(1.75) = 0.9599, Φ(2.00) = 0.9772. Use the reference values given.
+
+      Delivery distances for a courier have mean 50 km and standard deviation 12 km. A
+      random sample of 36 deliveries is taken. What is the probability that the sample
+      mean distance exceeds 53 km? Round to four decimal places.
+    # SE = 2; z = 1.5; 1 - 0.9332.
+    # Key: 0.0668 -> 0.0668
+    # Wrong (using sigma, z = 0.25): 0.4013, 0.3345 away (tol 0.001).
+    target: "0.0668"
+    metadata: { skill: clt-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: sample-proportion-cumulative
+    input: |-
+      Reference values (standard normal, Φ(z) = P(Z <= z)): Φ(0.25) = 0.5987, Φ(0.50) =
+      0.6915, Φ(0.75) = 0.7734, Φ(1.00) = 0.8413, Φ(1.25) = 0.8944, Φ(1.50) = 0.9332,
+      Φ(1.75) = 0.9599, Φ(2.00) = 0.9772. Use the reference values given.
+
+      Twenty percent of a store's receipts include a returned item. A random sample of
+      400 receipts is taken. What is the probability that the sample proportion with a
+      return is below 0.23? Round to four decimal places.
+    # SE = sqrt(.2*.8/400) = 0.02; z = 1.5; Φ(1.5).
+    # Key: 0.9332 -> 0.9332
+    # Wrong (upper tail): 0.0668, 0.8664 away (tol 0.001).
+    target: "0.9332"
+    metadata: { skill: clt-probability, provenance: synthetic, slo: SLO2, use_mode: capability }

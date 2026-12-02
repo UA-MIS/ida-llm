@@ -1,0 +1,192 @@
+# rung 1: cumulative recognition. Floor rung: single-concept recall across the
+# whole course, five options, so the guessing floor is 0.20.
+version: 1
+id: st260-final-cumulative/l1-cumulative-concepts
+title: ST 260 Final -- cumulative concept sweep
+description: >
+  Twelve five-option items spanning the course: data types, which summary
+  measure resists an extreme value, skew from mean and median, mutually
+  exclusive versus independent events, binomial requirements, normal symmetry,
+  the Central Limit Theorem, Type I errors, the fail-to-reject conclusion,
+  what moves a critical value, and reading a negative correlation.
+
+  Provenance: every scenario, data set, option and distractor was written for this
+  file. The skill targets derive from the course's Final Exam blueprint (ST 260,
+  Statistical Data Analysis), but no test or quiz stem, option, scenario, number
+  or answer key is reproduced, and no course asset is committed. No student work
+  and no textbook content.
+kind: verifiable
+domain: statistics
+system_prompt: >-
+  You are answering a multiple-choice item from an undergraduate introductory
+  business-statistics examination. Exactly one option is correct. You may
+  reason briefly first, but you must then put the letter of the correct option
+  alone on the last line, with no punctuation and no other text on that line.
+scorer:
+  kind: exact_match
+  normalisation:
+    take_last_line: true
+    strip: true
+    collapse_whitespace: true
+    strip_punctuation: true
+    lowercase: true
+tags: [slo-benchmark, "slo:SLO9", "use-mode:capability", st260-final-cumulative, st260, ladder-l1, statistics, descriptive-statistics, probability, inference, forced-choice, business-knowledge]
+samples:
+  - id: datatype-ordinal-size
+    input: |-
+      A coffee chain records each drink's size as Small, Medium, Large or Extra Large.
+      Which description fits this variable?
+      A) Categorical and nominal
+      B) Categorical and ordinal
+      C) Scale and discrete
+      D) Scale and continuous
+      E) Both categorical and scale
+    # B. Named categories with a natural order.
+    target: "B"
+    metadata: { skill: data-types, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: datatype-continuous-time
+    input: |-
+      A running club measures each member's 5 km finishing time with an electronic timer;
+      time is a measured quantity that can take any value in a range. Which description
+      fits this variable?
+      A) Categorical and nominal
+      B) Categorical and ordinal
+      C) Scale and discrete
+      D) Scale and continuous
+      E) Categorical, because each runner has one time
+    # D. A measured time with arbitrarily fine resolution is continuous scale
+    # data.
+    target: "D"
+    metadata: { skill: data-types, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: measure-sensitive-to-extremes
+    input: |-
+      One very large value is added to a data set of household incomes. Which summary
+      measure is LEAST affected?
+      A) The mean
+      B) The range
+      C) The standard deviation
+      D) The median
+      E) The variance
+    # D. The median depends only on the middle position; the others all move with
+    # an extreme value.
+    target: "D"
+    metadata: { skill: summary-measures, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: skew-right-tail
+    input: |-
+      The mean wait at a clinic is 24 minutes and the median wait is 17 minutes. Which
+      description fits the distribution of waits?
+      A) Left-skewed
+      B) Right-skewed
+      C) Symmetric
+      D) Uniform
+      E) Bell-shaped with no tail
+    # B. Mean above median indicates a long right tail.
+    target: "B"
+    metadata: { skill: skewness, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: mutually-exclusive-vs-independent
+    input: |-
+      Events A and B both have positive probability and are mutually exclusive. Which
+      statement is true?
+      A) A and B must be independent
+      B) P(A and B) = P(A) x P(B)
+      C) P(A or B) = P(A) + P(B)
+      D) P(A | B) = P(A)
+      E) P(A or B) = 1
+    # C. Disjoint events add. They are NOT independent (A, B, D fail because P(A
+    # and B) = 0 while P(A)P(B) > 0).
+    target: "C"
+    metadata: { skill: probability-rules, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: binomial-needs-constant-p
+    input: |-
+      An analyst wants to model the number of successes in a fixed number of trials as
+      binomial. Which condition is NOT one of the binomial requirements?
+      A) Each trial has exactly two possible outcomes
+      B) The trials are independent
+      C) The probability of success is the same on every trial
+      D) The number of trials is fixed in advance
+      E) The probability of success must be 0.5
+    # E. p can be any value in (0, 1); it only has to stay constant.
+    target: "E"
+    metadata: { skill: binomial-conditions, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: normal-symmetric-centre
+    input: |-
+      For a normal distribution with mean 70 and standard deviation 8, which statement is
+      true?
+      A) The median is below 70
+      B) The mean, median and mode all equal 70
+      C) The mode is 0
+      D) The values cannot fall below 0
+      E) The median is 78
+    # B. A normal curve is symmetric about its mean.
+    target: "B"
+    metadata: { skill: continuous-distributions, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: clt-large-sample
+    input: |-
+      The amount spent per visit at a garden centre is right-skewed. A random sample of 64
+      visits is taken. Which statement about the sampling distribution of the sample mean
+      is correct?
+      A) It is right-skewed, exactly like the population
+      B) It is approximately normal, because n is at least 30
+      C) It cannot be described without knowing the population shape exactly
+      D) It is exponential
+      E) It is uniform
+    # B. With n >= 30 the CLT gives an approximately normal sample mean.
+    target: "B"
+    metadata: { skill: clt-conditions, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: type-one-error-false-alarm
+    input: |-
+      A smoke detector sounds although there is no fire. If H0 is "there is no fire",
+      which error is this?
+      A) A Type I error
+      B) A Type II error
+      C) No error
+      D) Both errors at once
+      E) A sampling error, not a testing error
+    # A. Rejecting a true H0 (a false alarm) is a Type I error.
+    target: "A"
+    metadata: { skill: error-types, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: fail-to-reject-meaning
+    input: |-
+      A test at alpha = 0.05 gives a p-value of 0.27. Which conclusion is correct?
+      A) Reject H0
+      B) Fail to reject H0; the data do not give enough evidence against it
+      C) Accept H0 as proven true
+      D) Reject HA as proven false
+      E) Raise alpha to 0.30 and reject H0
+    # B. p > alpha -> fail to reject; that is not proof of H0 (C, D).
+    target: "B"
+    metadata: { skill: decision-rule, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: critical-value-not-sample-based
+    input: |-
+      Which change alters the critical value of a right-tailed z test?
+      A) Taking a larger sample
+      B) Observing a larger sample mean
+      C) Changing alpha from 0.05 to 0.01
+      D) Recomputing the test statistic
+      E) Finding a smaller p-value
+    # C. The critical value depends only on alpha and the tail.
+    target: "C"
+    metadata: { skill: critical-value, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: negative-correlation-direction
+    input: |-
+      The correlation between the outdoor temperature and the number of hot drinks a kiosk
+      sells per day is -0.85. On a warmer-than-usual day, what would you expect?
+      A) More hot drinks sold than usual
+      B) Fewer hot drinks sold than usual
+      C) No change in hot-drink sales
+      D) Exactly 85% fewer hot drinks
+      E) Temperature will fall
+    # B. Strong negative r: the variables tend to move in opposite directions.
+    target: "B"
+    metadata: { skill: correlation-meaning, provenance: synthetic, slo: SLO9, use_mode: capability }

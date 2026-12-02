@@ -1,0 +1,120 @@
+# rung 2: descriptive statistics on the final. One method per item, convention
+# stated where needed.
+version: 1
+id: st260-final-cumulative/l2-descriptive-statistics
+title: ST 260 Final -- weighted mean, quartiles, box plots and spread
+description: >
+  Six items: a weighted average price, the IQR read from a described box plot,
+  what a median guarantees (answered as an option number), an upper quartile
+  under the (n + 1) rule, a sample standard deviation and a percentile rank.
+  Tolerance 0.01; the nearest wrong method is at least 0.25 away.
+
+  Provenance: every scenario, data set, option and distractor was written for this
+  file. The skill targets derive from the course's Final Exam blueprint (ST 260,
+  Statistical Data Analysis), but no test or quiz stem, option, scenario, number
+  or answer key is reproduced, and no course asset is committed. No student work
+  and no textbook content.
+kind: verifiable
+domain: statistics
+system_prompt: >-
+  You are producing the answer key for an undergraduate introductory
+  business-statistics examination. Use exactly the convention, reference values
+  and rounding the item names. Put the final numeric answer alone on the last
+  line, with no units, no percent sign, no dollar sign, no label and no other
+  text on that line.
+scorer:
+  kind: numeric_match
+  tolerance: 0.01
+  normalisation:
+    take_last_line: true
+    strip: true
+    collapse_whitespace: true
+tags: [slo-benchmark, "slo:SLO2", "use-mode:capability", st260-final-cumulative, st260, ladder-l2, statistics, descriptive-statistics, calculation, quantitative-literacy]
+samples:
+  - id: weighted-average-price
+    input: |-
+      A juice bar changed the price of a smoothie during the week. The table shows each
+      price and how many smoothies were sold at it.
+
+      | Price ($) | Sold |
+      |-----------|------|
+      | 3.25      | 58   |
+      | 3.75      | 41   |
+      | 4.10      | 27   |
+      | 4.60      | 19   |
+      | 5.00      | 12   |
+
+      What was the average price per smoothie sold? Round to two decimal places.
+    # sum pq = 600.35; n = 157.
+    # Key: 3.82388535 -> 3.82
+    # Wrong (unweighted): 4.14, 0.3161 away (tol 0.01).
+    target: "3.82"
+    metadata: { skill: weighted-mean, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: box-plot-iqr
+    input: |-
+      A box-and-whisker plot of apartment sizes (square metres) is described as follows:
+      left whisker ends at 38.5, box from 52.0 to 74.5 with the median line at 61.0,
+      right whisker ends at 98.0, and one point plotted at 131.0.
+
+      What is the interquartile range? Round to two decimal places.
+    # Q3 - Q1.
+    # Key: 22.5 -> 22.50
+    # Wrong (whisker span): 59.5, 37 away (tol 0.01).
+    # Wrong (median - Q1): 9, 13.5 away (tol 0.01).
+    target: "22.50"
+    metadata: { skill: box-plot-reading, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: median-must-be-true-code
+    input: |-
+      A listing site shows 31 used bicycles for sale, no two at the same price, and
+      reports a median asking price of $440. A colleague concludes that exactly 15 of
+      the bicycles are priced above $440. Answer with the number of the correct option:
+      1 - The conclusion must be true.
+      2 - The conclusion must be false.
+      3 - The conclusion could be true or false; the information does not settle it.
+    # 31 distinct values: median is the 16th; exactly 15 above.
+    # Key: 1 -> 1
+    # Wrong (could be): 3, 2 away (tol 0.01).
+    target: "1"
+    metadata: { skill: median-meaning, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: upper-quartile
+    input: |-
+      Find quartiles with the (n + 1)p position rule, interpolating linearly between
+      neighbouring sorted values when the position is not a whole number.
+
+      Thirteen days of rainfall (mm) at a weather station were:
+      7.2, 9.8, 6.5, 8.1, 12.4, 7.9, 8.8, 10.3, 6.9, 9.1, 8.4, 11.6, 7.5
+
+      What is the third quartile, Q3? Round to two decimal places.
+    # sorted [6.5, 6.9, 7.2, 7.5, 7.9, 8.1, 8.4, 8.8, 9.1, 9.8, 10.3, 11.6, 12.4];
+    # position 10.5.
+    # Key: 10.05 -> 10.05
+    # Wrong (10th value): 9.8, 0.25 away (tol 0.01).
+    # Wrong (median): 8.4, 1.65 away (tol 0.01).
+    target: "10.05"
+    metadata: { skill: quartiles, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: sample-sd
+    input: |-
+      A sample of seven delivery drivers made these numbers of stops in a shift:
+      31, 27, 35, 24, 38, 29, 33
+
+      What is the sample standard deviation? Round to two decimal places.
+    # mean 31.0000; sample variance 23.0000.
+    # Key: 4.795831523 -> 4.80
+    # Wrong (population divisor): 4.44008, 0.3558 away (tol 0.01).
+    target: "4.80"
+    metadata: { skill: standard-deviation, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: percentile-rank
+    input: |-
+      The course places the P-th percentile of n sorted values at position
+      (P/100)(n + 1). For a sorted list of 2,415 values, at which position does the
+      37th percentile fall? Round to two decimal places.
+    # 0.37*2416.
+    # Key: 893.92 -> 893.92
+    # Wrong ((P/100) n): 893.55, 0.37 away (tol 0.01).
+    target: "893.92"
+    metadata: { skill: percentile-position, provenance: synthetic, slo: SLO2, use_mode: capability }

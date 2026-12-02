@@ -1,0 +1,148 @@
+# rung 2: interval estimation with a known standard deviation or a proportion.
+# Adds CHOOSING THE CRITICAL VALUE for the stated confidence level and
+# building
+# the standard error.
+version: 1
+id: st260-test3-inference-regression/l2-z-intervals
+title: ST 260 Test 3 -- margins of error and confidence bounds with z
+description: >
+  Eight items: margins of error for a mean (95% and 99%) and a proportion,
+  upper and lower confidence bounds for a mean (95% and 90%) and for a
+  proportion (95% and 99%), and the standard error of a sample mean. Each item
+  prints the z reference values. Tolerance 0.001; the nearest wrong method (the
+  neighbouring critical value, or the other bound) is at least 0.00621 away.
+
+  Provenance: every scenario, data set, option and distractor was written for this
+  file. The skill targets derive from the course's Test 3 blueprint (ST 260,
+  Statistical Data Analysis), but no test or quiz stem, option, scenario, number
+  or answer key is reproduced, and no course asset is committed. No student work
+  and no textbook content.
+kind: verifiable
+domain: statistics
+system_prompt: >-
+  You are producing the answer key for an undergraduate introductory
+  business-statistics examination. Use exactly the convention, reference values
+  and rounding the item names. Put the final numeric answer alone on the last
+  line, with no units, no percent sign, no dollar sign, no label and no other
+  text on that line.
+scorer:
+  kind: numeric_match
+  tolerance: 0.001
+  normalisation:
+    take_last_line: true
+    strip: true
+    collapse_whitespace: true
+tags: [slo-benchmark, "slo:SLO2", "use-mode:capability", st260-test3-inference-regression, st260, ladder-l2, statistics, inference, confidence-intervals, calculation, quantitative-literacy]
+samples:
+  - id: margin-of-error-mean-sigma-known
+    input: |-
+      Reference values (standard normal): z_0.95 = 1.6449, z_0.975 = 1.9600, z_0.995 =
+      2.5758. Use them.
+
+      A random sample of 49 cartons has a mean weight of 1012 g. The population
+      standard deviation is known to be 14 g. What is the margin of error for a 95%
+      confidence interval for the population mean? Round to four decimal places.
+    # 1.96 * 14/7.
+    # Key: 3.92 -> 3.9200
+    # Wrong (z_0.95): 3.2898, 0.6302 away (tol 0.001).
+    # Wrong (sigma not SE): 27.44, 23.52 away (tol 0.001).
+    target: "3.9200"
+    metadata: { skill: margin-of-error, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: margin-of-error-proportion
+    input: |-
+      Reference values (standard normal): z_0.95 = 1.6449, z_0.975 = 1.9600, z_0.995 =
+      2.5758. Use them.
+
+      In a random sample of 600 shoppers, 222 said they had used a self-checkout lane.
+      What is the margin of error for a 95% confidence interval for the population
+      proportion? Round to four decimal places.
+    # p-hat = 0.37; 1.96 sqrt(.37*.63/600).
+    # Key: 0.03863239056 -> 0.0386
+    # Wrong (z_0.95): 0.0324216, 0.006211 away (tol 0.001).
+    target: "0.0386"
+    metadata: { skill: margin-of-error, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: upper-bound-mean-sigma-known
+    input: |-
+      Reference values (standard normal): z_0.95 = 1.6449, z_0.975 = 1.9600, z_0.995 =
+      2.5758. Use them.
+
+      A random sample of 30 commuter trains had a mean delay of 86.3 seconds. The
+      population standard deviation is 9.5 seconds. What is the upper bound of the 95%
+      confidence interval for the population mean delay? Round to four decimal
+      places.
+    # 86.3 + 1.96*9.5/sqrt(30).
+    # Key: 89.69953134 -> 89.6995
+    # Wrong (lower bound): 82.9005, 6.799 away (tol 0.001).
+    # Wrong (z_0.95): 89.153, 0.5465 away (tol 0.001).
+    target: "89.6995"
+    metadata: { skill: confidence-interval, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: lower-bound-mean-90
+    input: |-
+      Reference values (standard normal): z_0.95 = 1.6449, z_0.975 = 1.9600, z_0.995 =
+      2.5758. Use them.
+
+      A random sample of 64 loaves from a bakery had a mean weight of 801.6 g. The
+      population standard deviation is 12.4 g. What is the lower bound of the 90%
+      confidence interval for the population mean? Round to four decimal places.
+    # 801.6 - 1.6449*12.4/8.
+    # Key: 799.050405 -> 799.0504
+    # Wrong (z_0.975): 798.562, 0.4884 away (tol 0.001).
+    target: "799.0504"
+    metadata: { skill: confidence-interval, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: upper-bound-proportion
+    input: |-
+      Reference values (standard normal): z_0.95 = 1.6449, z_0.975 = 1.9600, z_0.995 =
+      2.5758. Use them.
+
+      In a random sample of 950 renters, 437 said they plan to move within two years.
+      What is the upper bound of the 95% confidence interval for the population
+      proportion? Round to four decimal places.
+    # p-hat = 0.46; + 1.96 SE.
+    # Key: 0.49169349 -> 0.4917
+    # Wrong (lower bound): 0.428307, 0.06339 away (tol 0.001).
+    target: "0.4917"
+    metadata: { skill: confidence-interval, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: lower-bound-proportion-99
+    input: |-
+      Reference values (standard normal): z_0.95 = 1.6449, z_0.975 = 1.9600, z_0.995 =
+      2.5758. Use them.
+
+      In a random sample of 1200 voters, 516 support a transit levy. What is the lower
+      bound of the 99% confidence interval for the population proportion? Round to
+      four decimal places.
+    # p-hat = 0.43; - 2.5758 SE.
+    # Key: 0.3931876815 -> 0.3932
+    # Wrong (z_0.975): 0.401988, 0.008801 away (tol 0.001).
+    target: "0.3932"
+    metadata: { skill: confidence-interval, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: margin-of-error-mean-99
+    input: |-
+      Reference values (standard normal): z_0.95 = 1.6449, z_0.975 = 1.9600, z_0.995 =
+      2.5758. Use them.
+
+      A random sample of 81 call-centre calls had a mean handling time of 7.9 minutes.
+      The population standard deviation is 2.7 minutes. What is the margin of error for
+      a 99% confidence interval for the population mean? Round to four decimal
+      places.
+    # 2.5758 * 2.7/9.
+    # Key: 0.77274 -> 0.7727
+    # Wrong (z_0.975): 0.588, 0.1847 away (tol 0.001).
+    target: "0.7727"
+    metadata: { skill: margin-of-error, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: standard-error-of-mean
+    input: |-
+      Adult shoppers' grip strength has a population standard deviation of 7.2 kg. A
+      random sample of 45 shoppers is taken. Find the standard error of the sample
+      mean. Round to four decimal places.
+    # 7.2/sqrt(45).
+    # Key: 1.073312629 -> 1.0733
+    # Wrong (divide by n): 0.16, 0.9133 away (tol 0.001).
+    target: "1.0733"
+    metadata: { skill: standard-error, provenance: synthetic, slo: SLO2, use_mode: capability }

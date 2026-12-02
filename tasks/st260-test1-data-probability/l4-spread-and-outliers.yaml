@@ -1,0 +1,172 @@
+# rung 4: measures of spread. Adds a CONVENTION-PINNED MULTI-STEP calculation
+# (sort, locate quartiles, build fences, then count or decide).
+version: 1
+id: st260-test1-data-probability/l4-spread-and-outliers
+title: ST 260 Test 1 -- quartiles, outlier fences, box plots and standard deviation
+description: >
+  Eight items: the IQR, the upper and lower 1.5 x IQR fences and the number of
+  outliers in a list; an outlier verdict answered as an option number (as the
+  course does); the IQR and the largest non-outlier read from a described box
+  plot (the course shows a picture; here the plot is described in words); and a
+  sample standard deviation. The quartile rule is stated in every prompt that
+  needs one. Tolerance 0.01; nearest wrong methods are at least 0.226 away.
+
+  Provenance: every scenario, data set, option and distractor was written for this
+  file. The skill targets derive from the course's Test 1 blueprint (ST 260,
+  Statistical Data Analysis), but no test or quiz stem, option, scenario, number
+  or answer key is reproduced, and no course asset is committed. No student work
+  and no textbook content.
+kind: verifiable
+domain: statistics
+system_prompt: >-
+  You are producing the answer key for an undergraduate introductory
+  business-statistics examination. Use exactly the convention, reference values
+  and rounding the item names. Put the final numeric answer alone on the last
+  line, with no units, no percent sign, no dollar sign, no label and no other
+  text on that line.
+scorer:
+  kind: numeric_match
+  tolerance: 0.01
+  normalisation:
+    take_last_line: true
+    strip: true
+    collapse_whitespace: true
+tags: [slo-benchmark, "slo:SLO2", "use-mode:capability", st260-test1-data-probability, st260, ladder-l4, statistics, spread, outliers, descriptive-statistics, calculation, quantitative-literacy]
+samples:
+  - id: iqr-eleven-values
+    input: |-
+      Find quartiles with the (n + 1)p position rule, interpolating linearly between
+      neighbouring sorted values when the position is not a whole number (the spreadsheet
+      QUARTILE.EXC rule). An outlier is a value below Q1 - 1.5 x IQR or above Q3 + 1.5 x
+      IQR.
+
+      Eleven warehouse pickers packed these numbers of orders in an hour:
+      23, 31, 18, 27, 40, 25, 35, 29, 21, 33, 38
+
+      What is the interquartile range? Round to two decimal places.
+    # sorted [18, 21, 23, 25, 27, 29, 31, 33, 35, 38, 40]; Q1 = 3rd = 23.0, Q3 =
+    # 9th = 35.0.
+    # Key: 12 -> 12.00
+    # Wrong (range): 22, 10 away (tol 0.01).
+    # Wrong (inclusive quartiles): 10, 2 away (tol 0.01).
+    target: "12.00"
+    metadata: { skill: iqr, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: upper-fence
+    input: |-
+      Find quartiles with the (n + 1)p position rule, interpolating linearly between
+      neighbouring sorted values when the position is not a whole number (the spreadsheet
+      QUARTILE.EXC rule). An outlier is a value below Q1 - 1.5 x IQR or above Q3 + 1.5 x
+      IQR.
+
+      Fifteen branch offices reported these weekly walk-in counts:
+      52, 61, 47, 58, 66, 55, 49, 63, 57, 54, 60, 98, 51, 59, 14
+
+      What is the upper outlier fence (Q3 + 1.5 x IQR)? Round to two decimal places.
+    # sorted [14, 47, 49, 51, 52, 54, 55, 57, 58, 59, 60, 61, 63, 66, 98]; Q1 =
+    # 4th = 51.0, Q3 = 12th = 61.0; IQR 10.0.
+    # Key: 76 -> 76.00
+    # Wrong (Q3 + IQR): 71, 5 away (tol 0.01).
+    # Wrong (max): 98, 22 away (tol 0.01).
+    target: "76.00"
+    metadata: { skill: outlier-fences, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: lower-fence
+    input: |-
+      Find quartiles with the (n + 1)p position rule, interpolating linearly between
+      neighbouring sorted values when the position is not a whole number (the spreadsheet
+      QUARTILE.EXC rule). An outlier is a value below Q1 - 1.5 x IQR or above Q3 + 1.5 x
+      IQR.
+
+      Fifteen branch offices reported these weekly walk-in counts:
+      52, 61, 47, 58, 66, 55, 49, 63, 57, 54, 60, 98, 51, 59, 14
+
+      What is the lower outlier fence (Q1 - 1.5 x IQR)? Round to two decimal places.
+    # Q1 51.0 - 1.5 * 10.0.
+    # Key: 36 -> 36.00
+    # Wrong (Q1 - IQR): 41, 5 away (tol 0.01).
+    target: "36.00"
+    metadata: { skill: outlier-fences, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: count-outliers
+    input: |-
+      Find quartiles with the (n + 1)p position rule, interpolating linearly between
+      neighbouring sorted values when the position is not a whole number (the spreadsheet
+      QUARTILE.EXC rule). An outlier is a value below Q1 - 1.5 x IQR or above Q3 + 1.5 x
+      IQR.
+
+      Fifteen branch offices reported these weekly walk-in counts:
+      52, 61, 47, 58, 66, 55, 49, 63, 57, 54, 60, 98, 51, 59, 14
+
+      How many of the fifteen values are outliers (low and high together)?
+    # fences 36.0 and 76.0: 14 low, 98 high -> 2.
+    # Key: 2 -> 2
+    # Wrong (high side only): 1, 1 away (tol 0.01).
+    target: "2"
+    metadata: { skill: outlier-count, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: outlier-verdict-code
+    input: |-
+      Find quartiles with the (n + 1)p position rule, interpolating linearly between
+      neighbouring sorted values when the position is not a whole number (the spreadsheet
+      QUARTILE.EXC rule). An outlier is a value below Q1 - 1.5 x IQR or above Q3 + 1.5 x
+      IQR.
+
+      Twelve batches of a chemical took these curing times (hours):
+      4.8, 6.1, 5.5, 7.9, 6.6, 5.2, 7.0, 6.3, 5.9, 8.4, 6.8, 7.4
+
+      Does the data set contain an outlier? Answer with the number of the correct
+      option:
+      1 - Yes, at least one outlier exists.
+      2 - No, there are no outliers.
+      3 - The data given cannot settle the question.
+    # sorted [4.8, 5.2, 5.5, 5.9, 6.1, 6.3, 6.6, 6.8, 7.0, 7.4, 7.9, 8.4]; Q1
+    # 5.600, Q3 7.300, IQR 1.700; fences 3.050 and 9.850; all values inside -> 2.
+    # Key: 2 -> 2
+    # Wrong (yes): 1, 1 away (tol 0.01).
+    target: "2"
+    metadata: { skill: outlier-verdict, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: box-plot-iqr
+    input: |-
+      A box-and-whisker plot of monthly electricity bills (in dollars) is described as
+      follows: the left whisker ends at 61.40, the box runs from 78.25 to 104.90 with
+      the median line at 92.10, the right whisker ends at 131.75, and single points are
+      plotted at 22.80 and 158.60.
+
+      What is the interquartile range of the bills? Round to two decimal places.
+    # Box edges are Q1 and Q3: 104.90 - 78.25.
+    # Key: 26.65 -> 26.65
+    # Wrong (whisker span): 70.35, 43.7 away (tol 0.01).
+    # Wrong (full range): 135.8, 109.1 away (tol 0.01).
+    target: "26.65"
+    metadata: { skill: box-plot-reading, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: box-plot-largest-non-outlier
+    input: |-
+      A box-and-whisker plot of monthly electricity bills (in dollars) is described as
+      follows: the left whisker ends at 61.40, the box runs from 78.25 to 104.90 with
+      the median line at 92.10, the right whisker ends at 131.75, and single points are
+      plotted at 22.80 and 158.60. The plotted single points are the outliers.
+
+      What is the largest bill that is not an outlier? Round to two decimal places.
+    # The right whisker ends at the largest non-outlier.
+    # Key: 131.75 -> 131.75
+    # Wrong (largest value): 158.6, 26.85 away (tol 0.01).
+    # Wrong (Q3): 104.9, 26.85 away (tol 0.01).
+    target: "131.75"
+    metadata: { skill: box-plot-reading, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: sample-standard-deviation
+    input: |-
+      A quality engineer measured the fill weight error (grams) on six bottles:
+      12.4, 15.9, 9.7, 14.2, 11.8, 16.5
+
+      Treating these six bottles as a sample, what is the sample standard deviation?
+      Round to four decimal places.
+    # mean 13.4167; sample variance 6.74967.
+    # Key: 2.598012061 -> 2.5980
+    # Wrong (population divisor): 2.37165, 0.2264 away (tol 0.01).
+    # Wrong (variance): 6.74967, 4.152 away (tol 0.01).
+    target: "2.5980"
+    metadata: { skill: standard-deviation, provenance: synthetic, slo: SLO2, use_mode: capability }

@@ -123,6 +123,7 @@ def test_the_curriculum_carries_units_in_both_modes(tmp_path) -> None:
     units = db_client.get("/curriculum").json()["units"]
     assert [u["n"] for u in units["MIS 200"]] == [1, 2, 3, 4, 5]
     assert "OM 300" in units
+    assert [u["n"] for u in units["ST 260"]] == [1, 2, 3, 4]
     assert yaml_client.get("/curriculum").json()["units"] == units
 
 

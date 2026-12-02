@@ -1,0 +1,129 @@
+# rung 3: probability on the final. Adds the implied missing outcome and the
+# choice of denominator, as on Test 1.
+version: 1
+id: st260-final-cumulative/l3-probability
+title: ST 260 Final -- probability from counts, a sample space and a two-way table
+description: >
+  Six items: a simple probability from counts, an event probability and a
+  complement on a sample space with one outcome's probability left to infer,
+  and a union, a conditional and a joint probability from one two-way table.
+  Tolerance 0.001 (the sample-space items are exact at two decimals); the
+  nearest wrong method is at least 0.0223 away.
+
+  Provenance: every scenario, data set, option and distractor was written for this
+  file. The skill targets derive from the course's Final Exam blueprint (ST 260,
+  Statistical Data Analysis), but no test or quiz stem, option, scenario, number
+  or answer key is reproduced, and no course asset is committed. No student work
+  and no textbook content.
+kind: verifiable
+domain: statistics
+system_prompt: >-
+  You are producing the answer key for an undergraduate introductory
+  business-statistics examination. Use exactly the convention, reference values
+  and rounding the item names. Put the final numeric answer alone on the last
+  line, with no units, no percent sign, no dollar sign, no label and no other
+  text on that line.
+scorer:
+  kind: numeric_match
+  tolerance: 0.001
+  normalisation:
+    take_last_line: true
+    strip: true
+    collapse_whitespace: true
+tags: [slo-benchmark, "slo:SLO2", "use-mode:capability", st260-final-cumulative, st260, ladder-l3, statistics, probability, calculation, quantitative-literacy]
+samples:
+  - id: simple-probability
+    input: |-
+      A market recorded which stall each of its first customers visited this morning:
+
+      | Stall    | Customers |
+      |----------|-----------|
+      | Bakery   | 132       |
+      | Florist  | 58        |
+      | Grocer   | 241       |
+      | Hardware | 97        |
+      | Pharmacy | 172       |
+
+      What is the probability that a customer chosen at random visited the Hardware
+      stall? Round to four decimal places.
+    # 97/700.
+    # Key: 0.1385714286 -> 0.1386
+    # Wrong (out of the rest): 0.160862, 0.02229 away (tol 0.001).
+    target: "0.1386"
+    metadata: { skill: simple-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: event-with-missing-outcome
+    input: |-
+      A sample space has five outcomes, Q1 to Q5, with P(Q1) = 0.18, P(Q2) = 0.07,
+      P(Q3) = 0.26 and P(Q4) = 0.12; P(Q5) is not given. Let R = {Q1, Q3, Q5}.
+
+      What is P(R)? Round to two decimal places.
+    # P(Q5) = 0.37; 0.18 + 0.26 + 0.37.
+    # Key: 0.81 -> 0.81
+    # Wrong (ignoring Q5): 0.44, 0.37 away (tol 0.001).
+    target: "0.81"
+    metadata: { skill: sample-space, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: complement-with-missing-outcome
+    input: |-
+      A sample space has five outcomes, Q1 to Q5, with P(Q1) = 0.18, P(Q2) = 0.07,
+      P(Q3) = 0.26 and P(Q4) = 0.12; P(Q5) is not given. Let R = {Q1, Q3, Q5}.
+
+      What is the probability of the complement of R? Round to two decimal places.
+    # Q2 + Q4.
+    # Key: 0.19 -> 0.19
+    # Wrong (P(R)): 0.81, 0.62 away (tol 0.001).
+    target: "0.19"
+    metadata: { skill: sample-space, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: union-from-table
+    input: |-
+      A gym classified its members by age group and preferred workout time:
+
+      |             | Morning | Evening |
+      |-------------|---------|---------|
+      | Under 30    | 54      | 126     |
+      | 30 and over | 98      | 72      |
+
+      What is the probability that a randomly chosen member is under 30 or prefers
+      mornings (or both)? Round to four decimal places.
+    # (180 + 152 - 54)/350.
+    # Key: 0.7942857143 -> 0.7943
+    # Wrong (double counting): 0.948571, 0.1543 away (tol 0.001).
+    target: "0.7943"
+    metadata: { skill: union-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: conditional-from-table
+    input: |-
+      A gym classified its members by age group and preferred workout time:
+
+      |             | Morning | Evening |
+      |-------------|---------|---------|
+      | Under 30    | 54      | 126     |
+      | 30 and over | 98      | 72      |
+
+      Given that a member prefers evenings, what is the probability that the member is
+      30 or over? Round to four decimal places.
+    # 72/(126+72).
+    # Key: 0.3636363636 -> 0.3636
+    # Wrong (reversed): 0.423529, 0.05989 away (tol 0.001).
+    # Wrong (joint): 0.205714, 0.1579 away (tol 0.001).
+    target: "0.3636"
+    metadata: { skill: conditional-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: joint-from-table
+    input: |-
+      A gym classified its members by age group and preferred workout time:
+
+      |             | Morning | Evening |
+      |-------------|---------|---------|
+      | Under 30    | 54      | 126     |
+      | 30 and over | 98      | 72      |
+
+      What is the probability that a randomly chosen member is 30 or over and prefers
+      mornings? Round to four decimal places.
+    # 98/350.
+    # Key: 0.28 -> 0.2800
+    # Wrong (conditional on age): 0.576471, 0.2965 away (tol 0.001).
+    target: "0.2800"
+    metadata: { skill: joint-probability, provenance: synthetic, slo: SLO2, use_mode: capability }

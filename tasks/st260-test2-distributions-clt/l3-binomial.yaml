@@ -1,0 +1,125 @@
+# rung 3: the binomial model. Adds CUMULATIVE reasoning (more than, at most,
+# at
+# least one) on top of the single-outcome formula.
+version: 1
+id: st260-test2-distributions-clt/l3-binomial
+title: ST 260 Test 2 -- binomial probabilities, mean, variance and standard deviation
+description: >
+  Eight items: the probability of exactly k successes (two parameterisations),
+  more than k, at most k and at least one success, then the expected value,
+  variance and standard deviation of a binomial count. The course computes these
+  with a spreadsheet function; the answer is the same number. Tolerance 0.001;
+  the nearest wrong method (an off-by-one boundary or a missing combination
+  factor) is at least 0.181 away.
+
+  Provenance: every scenario, data set, option and distractor was written for this
+  file. The skill targets derive from the course's Test 2 blueprint (ST 260,
+  Statistical Data Analysis), but no test or quiz stem, option, scenario, number
+  or answer key is reproduced, and no course asset is committed. No student work
+  and no textbook content.
+kind: verifiable
+domain: statistics
+system_prompt: >-
+  You are producing the answer key for an undergraduate introductory
+  business-statistics examination. Use exactly the convention, reference values
+  and rounding the item names. Put the final numeric answer alone on the last
+  line, with no units, no percent sign, no dollar sign, no label and no other
+  text on that line.
+scorer:
+  kind: numeric_match
+  tolerance: 0.001
+  normalisation:
+    take_last_line: true
+    strip: true
+    collapse_whitespace: true
+tags: [slo-benchmark, "slo:SLO2", "use-mode:capability", st260-test2-distributions-clt, st260, ladder-l3, statistics, probability-distributions, binomial, calculation, quantitative-literacy]
+samples:
+  - id: binomial-exactly-k
+    input: |-
+      A charity volunteer makes 14 independent doorstep requests on an evening, and
+      each request leads to a donation with probability 0.35. What is the probability
+      that exactly 4 requests lead to a donation? Round to four decimal places.
+    # C(14,4) 0.35^4 0.65^10.
+    # Key: 0.2022273176 -> 0.2022
+    # Wrong (P(X<=4)): 0.422723, 0.2205 away (tol 0.001).
+    target: "0.2022"
+    metadata: { skill: binomial-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: binomial-more-than-k
+    input: |-
+      A charity volunteer makes 14 independent doorstep requests on an evening, and
+      each request leads to a donation with probability 0.35. What is the probability
+      that more than 4 requests lead to a donation? Round to four decimal places.
+    # 1 - P(X <= 4).
+    # Key: 0.5772770111 -> 0.5773
+    # Wrong (P(X>=4)): 0.779504, 0.2022 away (tol 0.001).
+    target: "0.5773"
+    metadata: { skill: binomial-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: binomial-at-most-k
+    input: |-
+      Each of 10 job applicants independently passes a screening test with probability
+      0.2. What is the probability that at most 3 applicants pass? Round to four
+      decimal places.
+    # sum k=0..3.
+    # Key: 0.8791261184 -> 0.8791
+    # Wrong (P(X<3)): 0.6778, 0.2013 away (tol 0.001).
+    # Wrong (P(X=3)): 0.201327, 0.6778 away (tol 0.001).
+    target: "0.8791"
+    metadata: { skill: binomial-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: binomial-at-least-one
+    input: |-
+      Each of 8 shipments independently arrives damaged with probability 0.15. What is
+      the probability that at least one of the 8 shipments arrives damaged? Round to
+      four decimal places.
+    # 1 - 0.85^8.
+    # Key: 0.727509475 -> 0.7275
+    # Wrong (8 x 0.15): 1.2, 0.4725 away (tol 0.001).
+    # Wrong (P(X=1)): 0.384693, 0.3428 away (tol 0.001).
+    target: "0.7275"
+    metadata: { skill: binomial-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: binomial-exactly-two-small-p
+    input: |-
+      A printer jams on any one job with probability 0.08, independently of other
+      jobs. Out of 12 jobs, what is the probability that exactly 2 jam? Round to four
+      decimal places.
+    # C(12,2) 0.08^2 0.92^10.
+    # Key: 0.1834856831 -> 0.1835
+    # Wrong (missing the combination factor): 0.00278009, 0.1807 away (tol 0.001).
+    target: "0.1835"
+    metadata: { skill: binomial-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: binomial-expected-value
+    input: |-
+      A sales representative closes a sale on any one call with probability 0.18,
+      independently of other calls. If the representative makes 65 calls, what is the
+      expected number of sales? Round to four decimal places.
+    # n p.
+    # Key: 11.7 -> 11.7000
+    # Wrong (n(1-p)): 53.3, 41.6 away (tol 0.001).
+    target: "11.7000"
+    metadata: { skill: binomial-moments, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: binomial-variance
+    input: |-
+      A binomial experiment has 40 trials with success probability 0.27 on each trial.
+      What is the variance of the number of successes? Round to four decimal places.
+    # n p (1-p).
+    # Key: 7.884 -> 7.8840
+    # Wrong (SD): 2.80785, 5.076 away (tol 0.001).
+    # Wrong (n p): 10.8, 2.916 away (tol 0.001).
+    target: "7.8840"
+    metadata: { skill: binomial-moments, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: binomial-standard-deviation
+    input: |-
+      Each of 250 surveyed households independently owns a pet with probability 0.62.
+      What is the standard deviation of the number of pet-owning households in the
+      sample? Round to four decimal places.
+    # sqrt(n p (1-p)).
+    # Key: 7.674633542 -> 7.6746
+    # Wrong (variance): 58.9, 51.23 away (tol 0.001).
+    target: "7.6746"
+    metadata: { skill: binomial-moments, provenance: synthetic, slo: SLO2, use_mode: capability }

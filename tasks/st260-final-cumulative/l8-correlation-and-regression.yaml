@@ -1,0 +1,115 @@
+# rung 8: bivariate data on the final.
+version: 1
+id: st260-final-cumulative/l8-correlation-and-regression
+title: ST 260 Final -- covariance, correlation, slope, prediction and residual
+description: >
+  Six items: sample covariance, correlation and least-squares slope for a
+  negative relationship, then a prediction, a residual and a second prediction
+  from a given line. Tolerance 0.001; the nearest wrong method is at least
+  1.4 away.
+
+  Provenance: every scenario, data set, option and distractor was written for this
+  file. The skill targets derive from the course's Final Exam blueprint (ST 260,
+  Statistical Data Analysis), but no test or quiz stem, option, scenario, number
+  or answer key is reproduced, and no course asset is committed. No student work
+  and no textbook content.
+kind: verifiable
+domain: statistics
+system_prompt: >-
+  You are producing the answer key for an undergraduate introductory
+  business-statistics examination. Use exactly the convention, reference values
+  and rounding the item names. Put the final numeric answer alone on the last
+  line, with no units, no percent sign, no dollar sign, no label and no other
+  text on that line.
+scorer:
+  kind: numeric_match
+  tolerance: 0.001
+  normalisation:
+    take_last_line: true
+    strip: true
+    collapse_whitespace: true
+tags: [slo-benchmark, "slo:SLO2", "use-mode:capability", st260-final-cumulative, st260, ladder-l8, statistics, correlation, regression, calculation, quantitative-literacy]
+samples:
+  - id: sample-covariance
+    input: |-
+      Calculate the sample covariance of x and y. Round to four decimal places, keeping
+      the sign.
+
+      | x | 1 | 3 | 4 | 6 | 8 | 10 |
+      |---|---|---|---|---|---|---|
+      | y | 52 | 46 | 45 | 42 | 35 | 30 |
+    # means 5.3333, 41.6667; / 5.
+    # Key: -26.26666667 -> -26.2667
+    # Wrong (population divisor): -21.8889, 4.378 away (tol 0.001).
+    target: "-26.2667"
+    metadata: { skill: covariance, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: correlation-coefficient
+    input: |-
+      Calculate the correlation coefficient r between x and y. Round to four decimal
+      places, keeping the sign.
+
+      | x | 1 | 3 | 4 | 6 | 8 | 10 |
+      |---|---|---|---|---|---|---|
+      | y | 52 | 46 | 45 | 42 | 35 | 30 |
+    # cov/(s_x s_y).
+    # Key: -0.9911142118 -> -0.9911
+    # Wrong (r squared): 0.982307, 1.973 away (tol 0.001).
+    target: "-0.9911"
+    metadata: { skill: correlation, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: least-squares-slope
+    input: |-
+      Find the slope of the least-squares line predicting y from x. Round to four decimal
+      places, keeping the sign.
+
+      | x | 1 | 3 | 4 | 6 | 8 | 10 |
+      |---|---|---|---|---|---|---|
+      | y | 52 | 46 | 45 | 42 | 35 | 30 |
+    # cov / s_x^2.
+    # Key: -2.373493976 -> -2.3735
+    # Wrong (r): -0.991114, 1.382 away (tol 0.001).
+    target: "-2.3735"
+    metadata: { skill: regression-line, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: predicted-value
+    input: |-
+      A regression of monthly maintenance cost (in $) on machine age (in years) gives the
+      best-fit line y-hat = 118.4 + 23.6x. A 7-year-old machine had a monthly maintenance
+      cost of $271.
+
+      What is the predicted monthly cost for the 7-year-old machine? Round to two decimal
+      places.
+    # 118.4 + 165.2.
+    # Key: 283.6 -> 283.60
+    # Wrong (actual): 271, 12.6 away (tol 0.001).
+    target: "283.60"
+    metadata: { skill: prediction, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: residual
+    input: |-
+      A regression of monthly maintenance cost (in $) on machine age (in years) gives the
+      best-fit line y-hat = 118.4 + 23.6x. A 7-year-old machine had a monthly maintenance
+      cost of $271.
+
+      What is the residual (actual minus predicted) for that machine? Round to two decimal
+      places, keeping the sign.
+    # 271 - 283.6.
+    # Key: -12.6 -> -12.60
+    # Wrong (sign flipped): 12.6, 25.2 away (tol 0.001).
+    target: "-12.60"
+    metadata: { skill: residual, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: predicted-value-new-x
+    input: |-
+      A regression of monthly maintenance cost (in $) on machine age (in years) gives the
+      best-fit line y-hat = 118.4 + 23.6x. A 7-year-old machine had a monthly maintenance
+      cost of $271.
+
+      What monthly cost does the line predict for a 3.5-year-old machine? Round to two
+      decimal places.
+    # 118.4 + 82.6.
+    # Key: 201 -> 201.00
+    # Wrong (slope only): 82.6, 118.4 away (tol 0.001).
+    target: "201.00"
+    metadata: { skill: prediction, provenance: synthetic, slo: SLO2, use_mode: capability }

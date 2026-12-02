@@ -1,0 +1,145 @@
+# rung 2: tally a list or a frequency table. Adds COUNTING over supplied data,
+# including classifying each value through a lookup table first.
+version: 1
+id: st260-test1-data-probability/l2-frequency-and-proportion
+title: ST 260 Test 1 -- counts, relative frequencies and lookup classification
+description: >
+  Six items on categorical and banded data: a category count from a raw list,
+  a proportion from a raw list, proportions after classifying values with a
+  lookup table (band floors, letter-to-group maps), a relative frequency and a
+  cumulative relative frequency from a frequency table. The course does this in
+  a spreadsheet; every item here supplies the data inline and asks for the
+  number the spreadsheet would produce. Tolerance 0.001 on four-decimal
+  proportions; every nearest wrong method is at least 0.05 away.
+
+  Provenance: every scenario, data set, option and distractor was written for this
+  file. The skill targets derive from the course's Test 1 blueprint (ST 260,
+  Statistical Data Analysis), but no test or quiz stem, option, scenario, number
+  or answer key is reproduced, and no course asset is committed. No student work
+  and no textbook content.
+kind: verifiable
+domain: statistics
+system_prompt: >-
+  You are producing the answer key for an undergraduate introductory
+  business-statistics examination. Use exactly the convention, reference values
+  and rounding the item names. Put the final numeric answer alone on the last
+  line, with no units, no percent sign, no dollar sign, no label and no other
+  text on that line.
+scorer:
+  kind: numeric_match
+  tolerance: 0.001
+  normalisation:
+    take_last_line: true
+    strip: true
+    collapse_whitespace: true
+tags: [slo-benchmark, "slo:SLO2", "use-mode:capability", st260-test1-data-probability, st260, ladder-l2, statistics, frequency-tables, descriptive-statistics, calculation, quantitative-literacy]
+samples:
+  - id: count-category-in-list
+    input: |-
+      A bakery logs the category of each of its first 24 online orders of the day
+      (B = bread, C = cake, P = pastry, S = sandwich), in the order received:
+
+      P, B, C, S, P, P, B, C, B, P, S, C, P, B, P, C, S, P, B, B, P, C, P, S
+
+      How many of the 24 orders were pastries?
+    # Count of P = 9.
+    # Key: 9 -> 9
+    # Wrong (count of B): 6, 3 away (tol 0.001).
+    target: "9"
+    metadata: { skill: frequency-count, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: proportion-category-in-list
+    input: |-
+      A bakery logs the category of each of its first 24 online orders of the day
+      (B = bread, C = cake, P = pastry, S = sandwich), in the order received:
+
+      P, B, C, S, P, P, B, C, B, P, S, C, P, B, P, C, S, P, B, B, P, C, P, S
+
+      What proportion of the orders were cakes? Round to four decimal places.
+    # C count = 5; 5/24.
+    # Key: 0.2083333333 -> 0.2083
+    # Wrong (pastry share): 0.375, 0.1667 away (tol 0.001).
+    # Wrong (count): 5, 4.792 away (tol 0.001).
+    target: "0.2083"
+    metadata: { skill: relative-frequency, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: lookup-band-proportion
+    input: |-
+      A delivery service classifies each delivery time (in minutes) with this lookup
+      table, where each band starts at the value shown:
+
+      | From (minutes) | Rating  |
+      |----------------|---------|
+      | 0              | Early   |
+      | 20             | On time |
+      | 35             | Late    |
+
+      Twenty delivery times were recorded:
+      18, 27, 41, 33, 22, 36, 29, 15, 44, 31, 38, 26, 19, 35, 24, 47, 30, 21, 39, 28
+
+      What proportion of the twenty deliveries are rated Late? Round to four decimal
+      places.
+    # Late = time >= 35: [35, 36, 38, 39, 41, 44, 47] -> 7; 7/20.
+    # Key: 0.35 -> 0.3500
+    # Wrong (strictly greater than 35): 0.3, 0.05 away (tol 0.001).
+    # Wrong (On time share): 0.5, 0.15 away (tol 0.001).
+    target: "0.3500"
+    metadata: { skill: lookup-classification, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: lookup-code-proportion
+    input: |-
+      A customer-feedback form records one letter per respondent. The letters map to
+      groups as follows: A or B = Promoter, C or D = Passive, E or F = Detractor.
+      The 25 responses received this week were:
+
+      A, C, E, B, D, F, A, C, B, E, A, D, C, F, B, A, E, C, D, B, A, F, C, E, B
+
+      What proportion of this week's respondents are Detractors? Round to four
+      decimal places.
+    # E count 4 + F count 3 = 7; 7/25.
+    # Key: 0.28 -> 0.2800
+    # Wrong (Promoter share): 0.4, 0.12 away (tol 0.001).
+    target: "0.2800"
+    metadata: { skill: lookup-classification, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: relative-frequency-from-table
+    input: |-
+      A fitness studio counted class bookings last month:
+
+      | Class   | Bookings |
+      |---------|----------|
+      | Yoga    | 46       |
+      | Spin    | 71       |
+      | Pilates | 38       |
+      | Boxing  | 29       |
+      | Rowing  | 16       |
+
+      What is the relative frequency of Pilates bookings? Round to four decimal
+      places.
+    # Total = 200; 38/200.
+    # Key: 0.19 -> 0.1900
+    # Wrong (percent not proportion): 19, 18.81 away (tol 0.001).
+    target: "0.1900"
+    metadata: { skill: relative-frequency, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: cumulative-relative-frequency
+    input: |-
+      Commute distances (in km) of a firm's employees were grouped as follows:
+
+      | Distance (km)   | Employees |
+      |-----------------|-----------|
+      | 0 to under 10   | 14        |
+      | 10 to under 20  | 23        |
+      | 20 to under 30  | 31        |
+      | 30 to under 40  | 19        |
+      | 40 to under 50  | 9         |
+
+      What is the cumulative relative frequency for the class "20 to under 30" (that
+      is, the proportion of employees who commute less than 30 km)? Round to four
+      decimal places.
+    # 14+23+31 = 68; total 96; 68/96.
+    # Key: 0.7083333333 -> 0.7083
+    # Wrong (non-cumulative): 0.322917, 0.3854 away (tol 0.001).
+    # Wrong (up to 40): 0.90625, 0.1979 away (tol 0.001).
+    target: "0.7083"
+    metadata: { skill: cumulative-frequency, provenance: synthetic, slo: SLO2, use_mode: capability }

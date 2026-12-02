@@ -205,6 +205,11 @@ use_modes:
 # under SLO2 and their forced-choice concept items under SLO9; SLO1 has no OM 300
 # family, so that cell reads "not measured yet" for the class.
 #
+# ST 260 is the third measured class (SLO1 R, SLO2 A, SLO6 R, SLO9 I). Its four
+# test families file calculation items under SLO2 and forced-choice concept items
+# under SLO9, exactly as OM 300 does; SLO1 and SLO6 have no ST 260 family, so
+# those cells read "not measured yet" for the class.
+#
 # A course with a blank cell for an outcome simply omits the key. Absence means
 # "the published map does not mark this pair", not "level unknown".
 coverage:

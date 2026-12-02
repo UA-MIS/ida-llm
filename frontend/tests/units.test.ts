@@ -244,6 +244,35 @@ describe("OM 300 specifically", () => {
   });
 });
 
+describe("ST 260 specifically", () => {
+  const CLS = "ST 260";
+
+  it("is a class with a taxonomy of four units, one per test, in course order", () => {
+    expect(hasUnits(TAX, CLS)).toBe(true);
+    expect(unitsFor(TAX, CLS).map((u) => u.title)).toEqual([
+      "Data, summaries & probability",
+      "Probability distributions & the CLT",
+      "Estimation, testing & regression",
+      "Cumulative final",
+    ]);
+  });
+
+  it("maps each unit to exactly its own test's family", () => {
+    expect(unitsFor(TAX, CLS).map((u) => u.families)).toEqual([
+      ["st260-test1-data-probability"],
+      ["st260-test2-distributions-clt"],
+      ["st260-test3-inference-regression"],
+      ["st260-final-cumulative"],
+    ]);
+  });
+
+  it("titles Unit 4 as the cumulative final, with no caveat", () => {
+    const unit = findUnit(TAX, CLS, "cumulative-final")!;
+    expect(unit.n).toBe(4);
+    expect(unit.caveat).toBeNull();
+  });
+});
+
 describe("the served taxonomy", () => {
   it("treats a response with no units, or a class with no key, as having no units yet", () => {
     expect(unitsFor(undefined, "MIS 200")).toEqual([]);
@@ -253,9 +282,10 @@ describe("the served taxonomy", () => {
     expect(coursesWithUnits(undefined)).toEqual([]);
   });
 
-  it("dev's set adds demo classes but serves MIS 200 and OM 300 exactly as the real set does", () => {
+  it("dev's set adds demo classes but serves MIS 200, OM 300 and ST 260 exactly as the real set does", () => {
     expect(unitsFor(DEV_TAX, "MIS 200")).toEqual(unitsFor(TAX, "MIS 200"));
     expect(unitsFor(DEV_TAX, "OM 300")).toEqual(unitsFor(TAX, "OM 300"));
+    expect(unitsFor(DEV_TAX, "ST 260")).toEqual(unitsFor(TAX, "ST 260"));
     expect(coursesWithUnits(DEV_TAX).length).toBeGreaterThan(coursesWithUnits(TAX).length);
   });
 

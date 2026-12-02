@@ -618,14 +618,19 @@ class TestMajorsTaxonomy:
         om300 = next(c for c in ops.classes if c.course == "OM 300")
         assert om300.task_families, "OM 300 claims no task family, so it can never score"
 
+        stats = view.major("business-statistics")
+        assert stats is not None
+        st260 = next(c for c in stats.classes if c.course == "ST 260")
+        assert st260.task_families, "ST 260 claims no task family, so it can never score"
+
         # And every OTHER class in the college claims none, so none of them can
-        # display a number it did not earn. MIS 200 and OM 300 are the two
-        # measured classes.
+        # display a number it did not earn. MIS 200, OM 300 and ST 260 are the
+        # three measured classes.
         others = [
             (major.id, entry.course)
             for major in view.majors
             for entry in major.classes
-            if entry.task_families and entry.course not in {"MIS 200", "OM 300"}
+            if entry.task_families and entry.course not in {"MIS 200", "OM 300", "ST 260"}
         ]
         assert others == []
 

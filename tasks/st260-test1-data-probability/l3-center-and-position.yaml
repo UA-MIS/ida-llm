@@ -1,0 +1,156 @@
+# rung 3: measures of centre and position. Adds a METHOD CHOICE per item
+# (weighted vs plain mean, sorting before the median, the (n + 1) position
+# rule, reading a stem-and-leaf display).
+version: 1
+id: st260-test1-data-probability/l3-center-and-position
+title: ST 260 Test 1 -- weighted mean, mode, median and percentile position
+description: >
+  Eight items: a weighted mean from a price-quantity table, the mode of a
+  frequency table, medians of an odd and an even unsorted list, the rank of a
+  percentile and of the median under the (n + 1) position rule, the median read
+  from a stem-and-leaf display, and the number of modes of a list. Each item
+  names its rounding; tolerance 0.01, and the nearest wrong method is at least
+  0.19 away on every item.
+
+  Provenance: every scenario, data set, option and distractor was written for this
+  file. The skill targets derive from the course's Test 1 blueprint (ST 260,
+  Statistical Data Analysis), but no test or quiz stem, option, scenario, number
+  or answer key is reproduced, and no course asset is committed. No student work
+  and no textbook content.
+kind: verifiable
+domain: statistics
+system_prompt: >-
+  You are producing the answer key for an undergraduate introductory
+  business-statistics examination. Use exactly the convention, reference values
+  and rounding the item names. Put the final numeric answer alone on the last
+  line, with no units, no percent sign, no dollar sign, no label and no other
+  text on that line.
+scorer:
+  kind: numeric_match
+  tolerance: 0.01
+  normalisation:
+    take_last_line: true
+    strip: true
+    collapse_whitespace: true
+tags: [slo-benchmark, "slo:SLO2", "use-mode:capability", st260-test1-data-probability, st260, ladder-l3, statistics, center, descriptive-statistics, calculation, quantitative-literacy]
+samples:
+  - id: weighted-mean-price
+    input: |-
+      A cinema varied its matinee ticket price during the week. The table shows each
+      price charged and how many tickets were sold at that price.
+
+      | Ticket price ($) | Tickets sold |
+      |------------------|--------------|
+      | 8.50             | 112          |
+      | 9.25             | 87           |
+      | 10.00            | 64           |
+      | 11.75            | 41           |
+      | 12.50            | 26           |
+
+      What was the average price paid per ticket sold this week? Round to four
+      decimal places.
+    # sum(p*q) = 3203.50; sum q = 330; ratio.
+    # Key: 9.707575758 -> 9.7076
+    # Wrong (unweighted mean of the prices): 10.4, 0.6924 away (tol 0.01).
+    target: "9.7076"
+    metadata: { skill: weighted-mean, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: mode-from-frequency-table
+    input: |-
+      A coffee chain tallied the cup sizes (in millilitres) sold in one morning:
+
+      | Cup size (mL) | Number sold |
+      |---------------|-------------|
+      | 250           | 34          |
+      | 350           | 58          |
+      | 500           | 71          |
+      | 750           | 44          |
+      | 1000          | 19          |
+
+      What is the modal cup size sold?
+    # Highest count 71 belongs to 500 mL.
+    # Key: 500 -> 500
+    # Wrong (the highest count itself): 71, 429 away (tol 0.01).
+    # Wrong (median size): 350, 150 away (tol 0.01).
+    target: "500"
+    metadata: { skill: mode, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: median-odd-unsorted
+    input: |-
+      The number of support tickets closed by eleven agents yesterday was:
+      41, 17, 33, 58, 26, 49, 22, 37, 60, 29, 45
+
+      What is the median number of tickets closed?
+    # sorted [17, 22, 26, 29, 33, 37, 41, 45, 49, 58, 60]; 6th value.
+    # Key: 37 -> 37
+    # Wrong (middle of unsorted list): 49, 12 away (tol 0.01).
+    # Wrong (mean): 37.9091, 0.9091 away (tol 0.01).
+    target: "37"
+    metadata: { skill: median, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: median-even-count
+    input: |-
+      Ten online orders had these shipping weights (kg):
+      6.4, 9.1, 7.7, 12.3, 5.8, 10.6, 8.2, 11.4, 7.1, 9.8
+
+      What is the median shipping weight? Round to two decimal places.
+    # sorted [5.8, 6.4, 7.1, 7.7, 8.2, 9.1, 9.8, 10.6, 11.4, 12.3]; average of 5th
+    # and 6th.
+    # Key: 8.65 -> 8.65
+    # Wrong (5th value only): 8.2, 0.45 away (tol 0.01).
+    # Wrong (mean): 8.84, 0.19 away (tol 0.01).
+    target: "8.65"
+    metadata: { skill: median, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: percentile-rank-position
+    input: |-
+      A data set contains 845 values. The course locates the P-th percentile at
+      position (P/100)(n + 1) of the sorted list. At which position does the 64th
+      percentile sit? Round to two decimal places.
+    # 0.64 * 846.
+    # Key: 541.44 -> 541.44
+    # Wrong ((P/100) n): 540.8, 0.64 away (tol 0.01).
+    target: "541.44"
+    metadata: { skill: percentile-position, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: median-rank-position
+    input: |-
+      A list of 318 sorted values is used to find the median. The median sits at
+      position (n + 1)/2 of the sorted list. At which position is that? Round to one
+      decimal place.
+    # (318+1)/2.
+    # Key: 159.5 -> 159.5
+    # Wrong (n/2): 159, 0.5 away (tol 0.01).
+    target: "159.5"
+    metadata: { skill: percentile-position, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: stem-and-leaf-median
+    input: |-
+      A stem-and-leaf display (stem = tens, leaf = units) shows the ages of the
+      members of a book club:
+
+      4 | 2 5 8
+      5 | 0 1 1 6 9
+      6 | 3 4 7
+      7 | 1
+
+      What is the median age of the members? Round to one decimal place.
+    # values [42, 45, 48, 50, 51, 51, 56, 59, 63, 64, 67, 71]; 12 values; average
+    # of 6th (51) and 7th (56).
+    # Key: 53.5 -> 53.5
+    # Wrong (6th value): 51, 2.5 away (tol 0.01).
+    # Wrong (mean): 55.5833, 2.083 away (tol 0.01).
+    target: "53.5"
+    metadata: { skill: stem-and-leaf, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: count-of-modes
+    input: |-
+      Fourteen hikers reported how many kilometres they walked on Saturday:
+      14, 9, 11, 14, 7, 9, 12, 14, 10, 9, 8, 13, 11, 15
+
+      How many modes does this data set have?
+    # 14 and 9 each occur three times; every other value fewer -> two modes.
+    # Key: 2 -> 2
+    # Wrong (the mode value): 14, 12 away (tol 0.01).
+    target: "2"
+    metadata: { skill: mode, provenance: synthetic, slo: SLO2, use_mode: capability }

@@ -1,0 +1,105 @@
+# rung 5: continuous random variables on the final.
+version: 1
+id: st260-final-cumulative/l5-continuous-distributions
+title: ST 260 Final -- uniform, exponential and normal models
+description: >
+  Six items: expected counts under a uniform, an exponential and a normal
+  model, a z-score, a normal between-probability, and the probability of one
+  exact value of a continuous variable. Normal items print the reference
+  values they need. Tolerance 0.01 (the counts are two-decimal values); the
+  nearest wrong method is at least 0.383 away.
+
+  Provenance: every scenario, data set, option and distractor was written for this
+  file. The skill targets derive from the course's Final Exam blueprint (ST 260,
+  Statistical Data Analysis), but no test or quiz stem, option, scenario, number
+  or answer key is reproduced, and no course asset is committed. No student work
+  and no textbook content.
+kind: verifiable
+domain: statistics
+system_prompt: >-
+  You are producing the answer key for an undergraduate introductory
+  business-statistics examination. Use exactly the convention, reference values
+  and rounding the item names. Put the final numeric answer alone on the last
+  line, with no units, no percent sign, no dollar sign, no label and no other
+  text on that line.
+scorer:
+  kind: numeric_match
+  tolerance: 0.01
+  normalisation:
+    take_last_line: true
+    strip: true
+    collapse_whitespace: true
+tags: [slo-benchmark, "slo:SLO2", "use-mode:capability", st260-final-cumulative, st260, ladder-l5, statistics, probability-distributions, continuous-distributions, calculation, quantitative-literacy]
+samples:
+  - id: uniform-expected-count
+    input: |-
+      The weight of a bag of mixed nuts is uniformly distributed between 480 g and 530
+      g. Out of 120 bags, how many would you expect to weigh more than 512 g? Round to
+      two decimal places.
+    # 120*(530-512)/50.
+    # Key: 43.2 -> 43.20
+    # Wrong (below instead): 76.8, 33.6 away (tol 0.01).
+    target: "43.20"
+    metadata: { skill: uniform, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: exponential-expected-count
+    input: |-
+      The time between customer arrivals at a ticket window is exponentially
+      distributed with a mean of 3 minutes. Out of the next 64 gaps between arrivals,
+      how many would you expect to be shorter than 2 minutes? Round to two decimal
+      places.
+    # 64(1 - e^(-2/3)).
+    # Key: 31.14130438 -> 31.14
+    # Wrong (above instead): 32.8587, 1.717 away (tol 0.01).
+    target: "31.14"
+    metadata: { skill: exponential, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: normal-expected-count
+    input: |-
+      Reference values (standard normal, Φ(z) = P(Z <= z)): Φ(0.50) = 0.6915, Φ(1.00) =
+      0.8413, Φ(1.50) = 0.9332, Φ(2.00) = 0.9772. Use them.
+
+      The time to brew a batch of cold coffee is normally distributed with mean 18
+      hours and standard deviation 1.5 hours. Out of 40 batches, how many would you
+      expect to take longer than 21 hours? Round to two decimal places.
+    # z = 2; 40(1 - 0.9772).
+    # Key: 0.912 -> 0.91
+    # Wrong (Φ used directly): 39.088, 38.18 away (tol 0.01).
+    target: "0.91"
+    metadata: { skill: normal-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: z-score
+    input: |-
+      Weekly sales at a franchise are normally distributed with mean $14,200 and
+      standard deviation $1,600. One week's sales were $11,800. What is that week's
+      z-score? Round to two decimal places, keeping the sign.
+    # -2400/1600.
+    # Key: -1.5 -> -1.50
+    # Wrong (sign dropped): 1.5, 3 away (tol 0.01).
+    target: "-1.50"
+    metadata: { skill: z-score, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: normal-probability-between
+    input: |-
+      Reference values (standard normal, Φ(z) = P(Z <= z)): Φ(0.50) = 0.6915, Φ(1.00) =
+      0.8413, Φ(1.50) = 0.9332, Φ(2.00) = 0.9772. Use them.
+
+      Daily water use per household is normally distributed with mean 310 L and
+      standard deviation 40 L. What is the probability that a household uses between
+      290 L and 370 L in a day? Round to four decimal places.
+    # z = -0.5 and 1.5; 0.9332 - 0.3085.
+    # Key: 0.6247 -> 0.6247
+    # Wrong (Φ(1.5) - Φ(0.5)): 0.2417, 0.383 away (tol 0.01).
+    target: "0.6247"
+    metadata: { skill: normal-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: continuous-point-probability
+    input: |-
+      The length of a hiking trail run is normally distributed with mean 52 minutes and
+      standard deviation 7 minutes. What is the probability that a run takes exactly 52
+      minutes? Round to four decimal places.
+    # Continuous: P(X = c) = 0.
+    # Key: 0 -> 0.0000
+    # Wrong (half): 0.5, 0.5 away (tol 0.01).
+    target: "0.0000"
+    metadata: { skill: continuous-distributions, provenance: synthetic, slo: SLO2, use_mode: capability }

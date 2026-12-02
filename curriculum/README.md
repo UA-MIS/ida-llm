@@ -37,7 +37,8 @@ individually plausible, produced by arithmetic rather than by anybody lying.
 
 So a class counts only the results whose task family it claims, and **a class
 that claims none can never show a number**. That is the default, and it is
-correct. Today exactly two classes in the college claim any: MIS 200 and OM 300.
+correct. Today exactly three classes in the college claim any: MIS 200, OM 300
+and ST 260.
 
 Three cross-file rules are gated in CI, because none of them is visible from
 either file alone:
@@ -45,7 +46,7 @@ either file alone:
 1. **Every class can name itself** — it carries a `title`, or the coverage grid
    has a row for its code. A class with neither would render as a nameless column.
 2. **Every coverage course is claimed exactly once** — by one major, or by
-   `unassigned_core` with a reason. An edit that dropped `MIS 200` or `OM 300` from
+   `unassigned_core` with a reason. An edit that dropped `MIS 200`, `OM 300` or `ST 260` from
    every class list would empty a populated path in the product, silently.
 3. **Every `task_families` entry names a family the catalogue has** — a
    misspelled family makes a class read "not measured yet" forever, which looks

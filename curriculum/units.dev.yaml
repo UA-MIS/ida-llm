@@ -120,6 +120,63 @@ classes:
     families:
     - om300-exam4-ops-analytics
     source: Exam 4 content areas
+  ST 260:
+  - key: data-summaries-probability
+    n: 1
+    title: Data, summaries & probability
+    covers:
+    - Data types
+    - Frequency tables & proportions
+    - Centre, spread & outliers
+    - Basic & conditional probability
+    - Two-way tables & independence
+    blurb: Classifying data, summarising it with tables and numeric measures, and the probability rules
+      the rest of the course builds on.
+    families:
+    - st260-test1-data-probability
+    source: Test 1 content areas
+  - key: distributions-sampling
+    n: 2
+    title: Probability distributions & the CLT
+    covers:
+    - Discrete tables & expected value
+    - Binomial distribution
+    - Uniform & exponential
+    - Normal distribution & z-scores
+    - Sampling distributions & the CLT
+    blurb: Discrete and continuous probability models, the normal curve, and how sample means and proportions
+      behave under the Central Limit Theorem.
+    families:
+    - st260-test2-distributions-clt
+    source: Test 2 content areas
+  - key: inference-regression
+    n: 3
+    title: Estimation, testing & regression
+    covers:
+    - Confidence intervals (z and t)
+    - Hypothesis tests & p-values
+    - Type I & II errors
+    - Covariance & correlation
+    - Least-squares line & residuals
+    blurb: Estimating a mean or proportion with a confidence interval, testing a claim about a mean, and
+      describing a linear relationship between two variables.
+    families:
+    - st260-test3-inference-regression
+    source: Test 3 content areas
+  - key: cumulative-final
+    n: 4
+    title: Cumulative final
+    covers:
+    - Descriptive statistics
+    - Probability & distributions
+    - Sampling & confidence intervals
+    - Hypothesis tests
+    - Correlation & regression
+    blurb: 'The cumulative final: the estimation, testing and regression of Test 3 together with descriptive
+      statistics, probability and distributions from across the course.'
+    families:
+    - st260-final-cumulative
+    source: Final exam content areas
   AC 210:
   - key: financial-statement-foundations
     n: 1
@@ -144,33 +201,6 @@ classes:
     blurb: Recording business transactions and reading their effect on the books.
     families:
     - demo-ac210-u2
-    source: Illustrative demonstration set
-    caveat: Illustrative demonstration data for a class that has not yet had its own tasks authored. The
-      items are synthetic placeholders and the scores are seeded, not measured.
-  ST 260:
-  - key: descriptive-statistics
-    n: 1
-    title: Descriptive statistics
-    covers:
-    - Centre and spread
-    - Distributions
-    - Reading a dataset
-    blurb: Summarising a business dataset before any inference is drawn from it.
-    families:
-    - demo-st260-u1
-    source: Illustrative demonstration set
-    caveat: Illustrative demonstration data for a class that has not yet had its own tasks authored. The
-      items are synthetic placeholders and the scores are seeded, not measured.
-  - key: probability-and-inference
-    n: 2
-    title: Probability and inference
-    covers:
-    - Sampling
-    - Confidence intervals
-    - Hypothesis tests
-    blurb: Reasoning from a sample to a claim about the population behind it.
-    families:
-    - demo-st260-u2
     source: Illustrative demonstration set
     caveat: Illustrative demonstration data for a class that has not yet had its own tasks authored. The
       items are synthetic placeholders and the scores are seeded, not measured.

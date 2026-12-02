@@ -1,0 +1,111 @@
+# rung 4: discrete random variables on the final.
+version: 1
+id: st260-final-cumulative/l4-discrete-and-binomial
+title: ST 260 Final -- discrete tables and binomial probabilities
+description: >
+  Six items: a missing probability, the expected value and the standard
+  deviation from a discrete table; a binomial exactly-k probability, a
+  fewer-than probability and an expected count. Tolerance 0.001; the nearest
+  wrong method is at least 0.0765 away.
+
+  Provenance: every scenario, data set, option and distractor was written for this
+  file. The skill targets derive from the course's Final Exam blueprint (ST 260,
+  Statistical Data Analysis), but no test or quiz stem, option, scenario, number
+  or answer key is reproduced, and no course asset is committed. No student work
+  and no textbook content.
+kind: verifiable
+domain: statistics
+system_prompt: >-
+  You are producing the answer key for an undergraduate introductory
+  business-statistics examination. Use exactly the convention, reference values
+  and rounding the item names. Put the final numeric answer alone on the last
+  line, with no units, no percent sign, no dollar sign, no label and no other
+  text on that line.
+scorer:
+  kind: numeric_match
+  tolerance: 0.001
+  normalisation:
+    take_last_line: true
+    strip: true
+    collapse_whitespace: true
+tags: [slo-benchmark, "slo:SLO2", "use-mode:capability", st260-final-cumulative, st260, ladder-l4, statistics, probability-distributions, binomial, calculation, quantitative-literacy]
+samples:
+  - id: probability-at-missing-outcome
+    input: |-
+      The number of rooms, X, booked per reservation at a guest house has this distribution
+      (one probability is missing):
+
+      | x    | 1    | 2    | 3    | 4   |
+      |------|------|------|------|-----|
+      | f(x) | 0.10 | 0.40 | 0.30 | ??? |
+
+      What is P(X = 4)? Round to four decimal places.
+    # 1 - 0.80.
+    # Key: 0.2 -> 0.2000
+    # Wrong (P(X=1)): 0.1, 0.1 away (tol 0.001).
+    target: "0.2000"
+    metadata: { skill: discrete-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: expected-value-table
+    input: |-
+      The number of rooms, X, booked per reservation at a guest house has this distribution
+      (one probability is missing):
+
+      | x    | 1    | 2    | 3    | 4   |
+      |------|------|------|------|-----|
+      | f(x) | 0.10 | 0.40 | 0.30 | ??? |
+
+      What is E(X)? Round to four decimal places.
+    # sum x f(x).
+    # Key: 2.6 -> 2.6000
+    # Wrong (mean of x values): 2.5, 0.1 away (tol 0.001).
+    target: "2.6000"
+    metadata: { skill: expected-value, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: standard-deviation-table
+    input: |-
+      The number of rooms, X, booked per reservation at a guest house has this distribution
+      (one probability is missing):
+
+      | x    | 1    | 2    | 3    | 4   |
+      |------|------|------|------|-----|
+      | f(x) | 0.10 | 0.40 | 0.30 | ??? |
+
+      What is the standard deviation of X? Round to four decimal places.
+    # E = 2.6; Var = 0.8400.
+    # Key: 0.916515139 -> 0.9165
+    # Wrong (variance): 0.84, 0.07652 away (tol 0.001).
+    target: "0.9165"
+    metadata: { skill: standard-deviation, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: binomial-exactly
+    input: |-
+      Each of 16 seeds in a tray germinates independently with probability 0.7. What is
+      the probability that exactly 11 seeds germinate? Round to four decimal places.
+    # C(16,11) .7^11 .3^5.
+    # Key: 0.2098782061 -> 0.2099
+    # Wrong (P(X>=11)): 0.659782, 0.4499 away (tol 0.001).
+    target: "0.2099"
+    metadata: { skill: binomial-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: binomial-fewer-than
+    input: |-
+      A quiz has 9 multiple-choice questions with 4 options each. A student guesses
+      every answer at random. What is the probability of fewer than 2 correct answers?
+      Round to four decimal places.
+    # P(0)+P(1).
+    # Key: 0.3003387451 -> 0.3003
+    # Wrong (P(X<=2)): 0.600677, 0.3003 away (tol 0.001).
+    target: "0.3003"
+    metadata: { skill: binomial-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: binomial-expected-value
+    input: |-
+      A delivery driver finds nobody home at any one address with probability 0.14,
+      independently. On a route of 85 addresses, what is the expected number of
+      addresses with nobody home? Round to two decimal places.
+    # n p.
+    # Key: 11.9 -> 11.90
+    # Wrong (n(1-p)): 73.1, 61.2 away (tol 0.001).
+    target: "11.90"
+    metadata: { skill: binomial-moments, provenance: synthetic, slo: SLO2, use_mode: capability }

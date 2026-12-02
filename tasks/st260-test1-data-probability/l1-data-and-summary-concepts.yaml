@@ -1,0 +1,241 @@
+# rung 1: recall and classification. Floor rung: single-concept recognition
+# with
+# five options, so the guessing floor is 0.20.
+version: 1
+id: st260-test1-data-probability/l1-data-and-summary-concepts
+title: ST 260 Test 1 -- data types, shape and summary-measure concepts
+description: >
+  Twelve five-option items: classifying a column as categorical (nominal or
+  ordinal) or scale (discrete or continuous), reading skew from the mean and
+  median, what the median and the mean do and do not guarantee, which summary
+  measure is which, and the two rules a probability assignment must satisfy.
+
+  Provenance: every scenario, data set, option and distractor was written for this
+  file. The skill targets derive from the course's Test 1 blueprint (ST 260,
+  Statistical Data Analysis), but no test or quiz stem, option, scenario, number
+  or answer key is reproduced, and no course asset is committed. No student work
+  and no textbook content.
+kind: verifiable
+domain: statistics
+system_prompt: >-
+  You are answering a multiple-choice item from an undergraduate introductory
+  business-statistics examination. Exactly one option is correct. You may
+  reason briefly first, but you must then put the letter of the correct option
+  alone on the last line, with no punctuation and no other text on that line.
+scorer:
+  kind: exact_match
+  normalisation:
+    take_last_line: true
+    strip: true
+    collapse_whitespace: true
+    strip_punctuation: true
+    lowercase: true
+tags: [slo-benchmark, "slo:SLO9", "use-mode:capability", st260-test1-data-probability, st260, ladder-l1, statistics, data-types, descriptive-statistics, forced-choice, business-knowledge]
+samples:
+  - id: datatype-ordinal-rating
+    input: |-
+      A hotel keeps this record for each guest stay:
+
+      | Stay ID | Room view    | Satisfaction | Nights | Bill ($) | Home region |
+      |---------|--------------|--------------|--------|----------|-------------|
+      | 501     | Garden       | Good         | 3      | 412.65   | Midwest     |
+      | 502     | Courtyard    | Excellent    | 1      | 139.20   | Northeast   |
+      | 503     | Garden       | Fair         | 5      | 688.04   | South       |
+      | 504     | Parking lot  | Poor         | 2      | 251.90   | West        |
+      | 505     | Courtyard    | Good         | 4      | 547.33   | South       |
+
+      Which description fits the column "Satisfaction"?
+      A) Categorical and nominal
+      B) Categorical and ordinal
+      C) Scale and discrete
+      D) Scale and continuous
+      E) Both categorical and scale
+    # B. Satisfaction is a word category with a built-in order (Poor < Fair < Good
+    # < Excellent): categorical ordinal. A is the trap for anyone who stops at
+    # 'words'.
+    target: "B"
+    metadata: { skill: data-types, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: datatype-discrete-count
+    input: |-
+      A hotel keeps this record for each guest stay:
+
+      | Stay ID | Room view    | Satisfaction | Nights | Bill ($) | Home region |
+      |---------|--------------|--------------|--------|----------|-------------|
+      | 501     | Garden       | Good         | 3      | 412.65   | Midwest     |
+      | 502     | Courtyard    | Excellent    | 1      | 139.20   | Northeast   |
+      | 503     | Garden       | Fair         | 5      | 688.04   | South       |
+      | 504     | Parking lot  | Poor         | 2      | 251.90   | West        |
+      | 505     | Courtyard    | Good         | 4      | 547.33   | South       |
+
+      Which description fits the column "Nights"?
+      A) Categorical and nominal
+      B) Categorical and ordinal
+      C) Scale and discrete
+      D) Scale and continuous
+      E) Both categorical and scale
+    # C. Nights is a count measured in whole numbers -- scale and discrete. D is
+    # the trap for 'it is a number, so continuous'.
+    target: "C"
+    metadata: { skill: data-types, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: datatype-nominal-region
+    input: |-
+      A hotel keeps this record for each guest stay:
+
+      | Stay ID | Room view    | Satisfaction | Nights | Bill ($) | Home region |
+      |---------|--------------|--------------|--------|----------|-------------|
+      | 501     | Garden       | Good         | 3      | 412.65   | Midwest     |
+      | 502     | Courtyard    | Excellent    | 1      | 139.20   | Northeast   |
+      | 503     | Garden       | Fair         | 5      | 688.04   | South       |
+      | 504     | Parking lot  | Poor         | 2      | 251.90   | West        |
+      | 505     | Courtyard    | Good         | 4      | 547.33   | South       |
+
+      Which description fits the column "Home region"?
+      A) Categorical and nominal
+      B) Categorical and ordinal
+      C) Scale and discrete
+      D) Scale and continuous
+      E) Both categorical and scale
+    # A. Regions are labels with no ranking: categorical nominal.
+    target: "A"
+    metadata: { skill: data-types, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: datatype-continuous-bill
+    input: |-
+      A hotel keeps this record for each guest stay:
+
+      | Stay ID | Room view    | Satisfaction | Nights | Bill ($) | Home region |
+      |---------|--------------|--------------|--------|----------|-------------|
+      | 501     | Garden       | Good         | 3      | 412.65   | Midwest     |
+      | 502     | Courtyard    | Excellent    | 1      | 139.20   | Northeast   |
+      | 503     | Garden       | Fair         | 5      | 688.04   | South       |
+      | 504     | Parking lot  | Poor         | 2      | 251.90   | West        |
+      | 505     | Courtyard    | Good         | 4      | 547.33   | South       |
+
+      Which description fits the column "Bill ($)"?
+      A) Categorical and nominal
+      B) Categorical and ordinal
+      C) Scale and discrete
+      D) Scale and continuous
+      E) Both categorical and scale
+    # D. A dollar amount recorded to the cent is a measurement treated as
+    # continuous scale data in the course convention (many possible values between
+    # any two).
+    target: "D"
+    metadata: { skill: data-types, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: datatype-number-as-label
+    input: |-
+      A youth soccer league records each player's shirt number (for example 4, 11, 23).
+      The numbers are assigned only to tell players apart; a higher number means nothing
+      about the player. Which description fits the shirt-number column?
+      A) Categorical and nominal
+      B) Categorical and ordinal
+      C) Scale and discrete
+      D) Scale and continuous
+      E) Both categorical and scale
+    # A. Digits used purely as identifiers are categorical nominal; arithmetic on
+    # them is meaningless. C is the trap for 'whole numbers, so discrete'.
+    target: "A"
+    metadata: { skill: data-types, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: skew-mean-above-median
+    input: |-
+      The asking prices of the condos listed in a small town are mostly between $180,000
+      and $260,000, but three penthouse units are listed above $1,000,000. Which
+      relationship between the mean and the median asking price is most likely?
+      A) The mean is greater than the median, and the data are right-skewed
+      B) The mean is less than the median, and the data are left-skewed
+      C) The mean equals the median, because the data are symmetric
+      D) The mean is greater than the median, and the data are left-skewed
+      E) Nothing can be said about the mean and the median
+    # A. A few extreme values on the high side pull the mean up past the median:
+    # right skew. D pairs the right inequality with the wrong direction of skew.
+    target: "A"
+    metadata: { skill: skewness, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: skew-from-summary
+    input: |-
+      On a certification quiz the mean score was 71 and the median score was 78. What does
+      this suggest about the shape of the score distribution?
+      A) It is right-skewed
+      B) It is left-skewed
+      C) It is symmetric
+      D) It is uniform
+      E) It has two modes
+    # B. Mean below median: low extreme scores pull the mean down, so the
+    # distribution is left-skewed.
+    target: "B"
+    metadata: { skill: skewness, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: median-split-must-be-true
+    input: |-
+      A courier records 17 delivery times for one route, and no two times are equal. The
+      median time is 32 minutes. Consider the statement: "Exactly 8 of the recorded times
+      are longer than 32 minutes." Which is correct?
+      A) The statement must be true
+      B) The statement must be false
+      C) The statement could be true or false; the information does not settle it
+      D) The statement is true only if the data are symmetric
+      E) The statement is true only if the mean is also 32 minutes
+    # A. With 17 distinct values the median is the 9th in order, so exactly 8 lie
+    # above it and 8 below, whatever the shape.
+    target: "A"
+    metadata: { skill: median-meaning, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: mean-split-not-guaranteed
+    input: |-
+      A courier records 17 delivery times for another route, and no two times are equal.
+      The mean time is 32 minutes. Consider the statement: "Exactly 8 of the recorded
+      times are longer than 32 minutes." Which is correct?
+      A) The statement must be true
+      B) The statement must be false
+      C) The statement could be true or false; the information does not settle it
+      D) The statement is true because the mean is the middle value
+      E) The statement is false because the mean is always above the median
+    # C. The mean is a balance point, not a counting midpoint: skewed data can put
+    # any number of values above it. A is the median-for-mean confusion.
+    target: "C"
+    metadata: { skill: mean-meaning, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: measure-middle-half-width
+    input: |-
+      A summary statistic is computed by sorting a data set and finding the width of the
+      interval that holds its middle half. Which statistic is it?
+      A) The range
+      B) The interquartile range
+      C) The standard deviation
+      D) The variance
+      E) The median
+    # B. Q3 - Q1 spans the middle 50% of the data: the interquartile range.
+    target: "B"
+    metadata: { skill: spread-measures, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: measure-squared-units
+    input: |-
+      An analyst reports the spread of daily sales in squared dollars. Which summary
+      statistic is reported in the square of the data's original units?
+      A) The mean
+      B) The interquartile range
+      C) The standard deviation
+      D) The variance
+      E) The range
+    # D. Variance averages squared deviations from the mean, so its units are
+    # squared; the standard deviation (C) returns to the original units.
+    target: "D"
+    metadata: { skill: spread-measures, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: valid-probability-assignment
+    input: |-
+      A spinner can land on one of four colours. Which list could be a valid probability
+      assignment for (red, blue, green, yellow)?
+      A) 0.30, 0.30, 0.30, 0.30
+      B) 0.55, 0.40, 0.20, -0.15
+      C) 0.25, 0.35, 0.15, 0.25
+      D) 0.60, 0.20, 0.10, 0.05
+      E) 1.10, 0.00, 0.00, -0.10
+    # C. Each value must lie in [0, 1] and the values must sum to 1. A sums to
+    # 1.2; B and E contain negatives (B sums to 1); D sums to 0.95.
+    target: "C"
+    metadata: { skill: probability-axioms, provenance: synthetic, slo: SLO9, use_mode: capability }
