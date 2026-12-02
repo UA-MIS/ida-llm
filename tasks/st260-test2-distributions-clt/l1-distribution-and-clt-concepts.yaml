@@ -1,0 +1,221 @@
+# rung 1: recognition. Floor rung: single-concept recall with five options, so
+# the guessing floor is 0.20.
+version: 1
+id: st260-test2-distributions-clt/l1-distribution-and-clt-concepts
+title: ST 260 Test 2 -- discrete, continuous and sampling-distribution concepts
+description: >
+  Thirteen five-option items: what expected value and standard deviation are,
+  which situations are and are not binomial, the domain and centre of the
+  uniform, exponential, normal and standard normal distributions, why a single
+  point has probability zero for a continuous variable, when the Central Limit
+  Theorem lets a sample mean or a sample proportion be treated as normal, and
+  how the standard error responds to the sample size. (The course asks several
+  of these as matching or true/false items; here each is one forced-choice
+  item.)
+
+  Provenance: every scenario, data set, option and distractor was written for this
+  file. The skill targets derive from the course's Test 2 blueprint (ST 260,
+  Statistical Data Analysis), but no test or quiz stem, option, scenario, number
+  or answer key is reproduced, and no course asset is committed. No student work
+  and no textbook content.
+kind: verifiable
+domain: statistics
+system_prompt: >-
+  You are answering a multiple-choice item from an undergraduate introductory
+  business-statistics examination. Exactly one option is correct. You may
+  reason briefly first, but you must then put the letter of the correct option
+  alone on the last line, with no punctuation and no other text on that line.
+scorer:
+  kind: exact_match
+  normalisation:
+    take_last_line: true
+    strip: true
+    collapse_whitespace: true
+    strip_punctuation: true
+    lowercase: true
+tags: [slo-benchmark, "slo:SLO9", "use-mode:capability", st260-test2-distributions-clt, st260, ladder-l1, statistics, probability-distributions, sampling-distributions, forced-choice, business-knowledge]
+samples:
+  - id: expected-value-definition
+    input: |-
+      For a discrete random variable, which quantity is found by multiplying each possible
+      outcome by its probability and adding the products?
+      A) The variance
+      B) The expected value
+      C) The standard deviation
+      D) The cumulative probability
+      E) The mode
+    # B. E(X) = sum x f(x). Variance weights squared deviations instead.
+    target: "B"
+    metadata: { skill: discrete-distribution-terms, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: standard-deviation-definition
+    input: |-
+      For a discrete random variable, take each outcome's deviation from the mean, square
+      it, weight it by the outcome's probability and add these up; then take the square
+      root of the total. Which quantity results? the expected value?
+      A) The expected value
+      B) The variance
+      C) The standard deviation
+      D) The range
+      E) The median
+    # C. The variance is the weighted average of squared deviations; its square
+    # root is the standard deviation. B is the one-step-short trap.
+    target: "C"
+    metadata: { skill: discrete-distribution-terms, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: binomial-condition-violated
+    input: |-
+      Which situation does NOT satisfy the conditions for a binomial random variable?
+      A) Counting how many of 20 independently made circuit boards fail a test, when each fails with probability 0.03
+      B) Counting how many of 12 coin tosses land heads
+      C) Counting how many red marbles appear when 5 marbles are drawn without replacement from a bag of 12 marbles, 4 of them red
+      D) Counting how many of 30 randomly dialled households, each answering with probability 0.2 independently, answer the phone
+      E) Counting how many of 8 independent free kicks score, each with probability 0.7
+    # C. Without replacement from a small bag, the probability of red changes from
+    # draw to draw and the draws are dependent, so p is not constant.
+    target: "C"
+    metadata: { skill: binomial-conditions, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: binomial-condition-satisfied
+    input: |-
+      Which random variable is binomial?
+      A) The number of customers who enter a shop before the first purchase is made
+      B) The number of defective bulbs in a box of 24, where each bulb is defective independently with probability 0.05
+      C) The colour (red, green or blue) chosen by each of 10 shoppers
+      D) The total weight of 15 parcels
+      E) The number of aces in a 5-card hand dealt from one shuffled deck
+    # B. Fixed n = 24, two outcomes, independent trials, constant p. A has no
+    # fixed number of trials; C has three outcomes; D is not a count; E draws
+    # without replacement.
+    target: "B"
+    metadata: { skill: binomial-conditions, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: exponential-domain
+    input: |-
+      Which continuous distribution can take any value from zero up to positive infinity,
+      but never a negative value?
+      A) The continuous uniform distribution
+      B) The normal distribution
+      C) The exponential distribution
+      D) The standard normal distribution
+      E) The binomial distribution
+    # C. Exponential support is [0, inf). Uniform runs between a stated minimum
+    # and maximum; normal and standard normal run over the whole real line;
+    # binomial is discrete.
+    target: "C"
+    metadata: { skill: continuous-distributions, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: uniform-domain
+    input: |-
+      A random variable can take any value between a stated minimum and a stated maximum,
+      and every interval of the same width inside that range is equally likely. Which
+      distribution is this?
+      A) The exponential distribution
+      B) The continuous uniform distribution
+      C) The normal distribution
+      D) The binomial distribution
+      E) The standard normal distribution
+    # B. Constant density between a and b.
+    target: "B"
+    metadata: { skill: continuous-distributions, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: exponential-mean-vs-median
+    input: |-
+      For which distribution is the density highest at zero and the mean always larger
+      than the median?
+      A) The normal distribution
+      B) The continuous uniform distribution
+      C) The standard normal distribution
+      D) The exponential distribution
+      E) None of these distributions
+    # D. The exponential is right-skewed with its mode at 0, so mean > median.
+    # Normal and uniform are symmetric (mean = median).
+    target: "D"
+    metadata: { skill: continuous-distributions, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: standard-normal-centre
+    input: |-
+      The mean, median and mode of the standard normal distribution are all equal. What is
+      their common value?
+      A) 0
+      B) 1
+      C) 0.5
+      D) It depends on the data
+      E) They are not defined
+    # A. The standard normal has mean 0 and standard deviation 1; 1 is the SD
+    # trap.
+    target: "A"
+    metadata: { skill: continuous-distributions, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: continuous-point-probability
+    input: |-
+      The time a machine takes to cycle is uniformly distributed between 10 and 30
+      seconds. What is the probability that one cycle takes exactly 17 seconds?
+      A) 0
+      B) 0.05
+      C) 0.35
+      D) 0.65
+      E) It cannot be determined
+    # A. For a continuous variable any single point has probability 0. B is the
+    # density height 1/20, C is P(X < 17).
+    target: "A"
+    metadata: { skill: continuous-distributions, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: clt-mean-small-skewed
+    input: |-
+      Order values at an online shop are strongly right-skewed. A random sample of 18
+      orders is taken. Can the sampling distribution of the sample mean be treated as
+      normal under the Central Limit Theorem?
+      A) Yes, because the sample was chosen at random
+      B) Yes, because the sample size is at least 15
+      C) No, because the sample size is below 30 and nothing says the population is normal
+      D) No, because the population standard deviation is unknown
+      E) Yes, because the Central Limit Theorem applies to every random sample
+    # C. The course rule: n >= 30, or a normal population. Neither holds.
+    target: "C"
+    metadata: { skill: clt-conditions, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: clt-mean-normal-population
+    input: |-
+      The fill volume of bottles from a line is known to be normally distributed. A random
+      sample of 12 bottles is taken. Can the sampling distribution of the sample mean be
+      treated as normal?
+      A) No, because the sample size is below 30
+      B) Yes, because the population itself is normal, so the sample mean is normal for any sample size
+      C) No, because 12 bottles is less than 5% of the population
+      D) Yes, but only if the sample standard deviation is below 1
+      E) No, because a sample mean is never normal
+    # B. A normal population gives a normal sampling distribution for every n; A
+    # applies the n >= 30 rule where it is not needed.
+    target: "B"
+    metadata: { skill: clt-conditions, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: clt-proportion-condition-fails
+    input: |-
+      In a large population, 97% of invoices are paid on time. A random sample of 120
+      invoices is taken. Can the sampling distribution of the sample proportion be treated
+      as normal?
+      A) Yes, because n is at least 30
+      B) Yes, because n x p = 116.4 is at least 5
+      C) No, because n x (1 - p) = 3.6 is below 5
+      D) No, because the population proportion is known
+      E) Yes, because the sample was random
+    # C. Both n p >= 5 and n (1 - p) >= 5 are required; n (1 - p) = 120 x 0.03 =
+    # 3.6.
+    target: "C"
+    metadata: { skill: clt-conditions, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: standard-error-vs-sample-size
+    input: |-
+      For a sample mean, the standard error was computed for a sample of size n. If the
+      sample size is made four times as large (and nothing else changes), what happens to
+      the standard error?
+      A) It becomes four times as large
+      B) It becomes twice as large
+      C) It stays the same
+      D) It becomes half as large
+      E) It becomes one quarter as large
+    # D. SE = sigma / sqrt(n); sqrt(4) = 2, so SE halves. E is the forgot-the-root
+    # trap.
+    target: "D"
+    metadata: { skill: standard-error, provenance: synthetic, slo: SLO9, use_mode: capability }

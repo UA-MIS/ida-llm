@@ -150,6 +150,21 @@ def test_om300_real_families_are_untouched_and_no_demo_om300_exists():
     assert not list((REPO / "tasks-dev").glob("demo-om300-*"))
 
 
+def test_st260_real_families_are_untouched_and_no_demo_st260_exists():
+    # ST 260 became a REAL measured class when its four test families landed; its
+    # old demo-st260-* families and demo units must not come back on dev.
+    majors = load_majors(REPO / "curriculum" / "majors.dev.yaml")
+    st260 = next(c for m in majors.majors for c in m.classes if c.course == "ST 260")
+    assert st260.task_families == [
+        "st260-test1-data-probability",
+        "st260-test2-distributions-clt",
+        "st260-test3-inference-regression",
+        "st260-final-cumulative",
+    ]
+    assert "ST 260" not in gen.DEMO_UNITS
+    assert not list((REPO / "tasks-dev").glob("demo-st260-*"))
+
+
 # --------------------------------------------------------------------------
 # 3. Dev-only — nothing demo is in the committed prod curriculum
 # --------------------------------------------------------------------------

@@ -1,0 +1,163 @@
+# rung 6: probability from a two-way table. Adds CHOOSING THE DENOMINATOR
+# (whole
+# table, a row, or a column) and testing independence by comparing a
+# conditional probability with a marginal one.
+version: 1
+id: st260-test1-data-probability/l6-contingency-table-probability
+title: ST 260 Test 1 -- joint, marginal, union and conditional probability from a two-way table
+description: >
+  Seven items: five on one shared rider-type by bike-type table (joint,
+  marginal, union, and a conditional given a row and given a column), then two
+  independence verdicts answered as an option number, one where independence
+  holds exactly and one where it fails. Tolerance 0.001 on four-decimal
+  answers; the nearest wrong denominator is at least 0.0216 away.
+
+  Provenance: every scenario, data set, option and distractor was written for this
+  file. The skill targets derive from the course's Test 1 blueprint (ST 260,
+  Statistical Data Analysis), but no test or quiz stem, option, scenario, number
+  or answer key is reproduced, and no course asset is committed. No student work
+  and no textbook content.
+kind: verifiable
+domain: statistics
+system_prompt: >-
+  You are producing the answer key for an undergraduate introductory
+  business-statistics examination. Use exactly the convention, reference values
+  and rounding the item names. Put the final numeric answer alone on the last
+  line, with no units, no percent sign, no dollar sign, no label and no other
+  text on that line.
+scorer:
+  kind: numeric_match
+  tolerance: 0.001
+  normalisation:
+    take_last_line: true
+    strip: true
+    collapse_whitespace: true
+tags: [slo-benchmark, "slo:SLO2", "use-mode:capability", st260-test1-data-probability, st260, ladder-l6, statistics, probability, contingency-tables, calculation, quantitative-literacy]
+samples:
+  - id: joint-probability
+    input: |-
+      A bike-share scheme logged yesterday's rentals by rider type and bike type:
+
+      |        | Classic | Electric | Cargo |
+      |--------|---------|----------|-------|
+      | Member | 412     | 287      | 43    |
+      | Casual | 198     | 236      | 26    |
+
+      What is the probability that a randomly chosen rental was by a casual rider on an
+      electric bike? Round to four decimal places.
+    # total 1202; 236/1202.
+    # Key: 0.1963394343 -> 0.1963
+    # Wrong (conditional on casual): 0.513043, 0.3167 away (tol 0.001).
+    target: "0.1963"
+    metadata: { skill: joint-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: marginal-probability
+    input: |-
+      A bike-share scheme logged yesterday's rentals by rider type and bike type:
+
+      |        | Classic | Electric | Cargo |
+      |--------|---------|----------|-------|
+      | Member | 412     | 287      | 43    |
+      | Casual | 198     | 236      | 26    |
+
+      What is the probability that a randomly chosen rental was a cargo bike? Round to
+      four decimal places.
+    # cargo 69/1202.
+    # Key: 0.05740432612 -> 0.0574
+    # Wrong (member cargo only): 0.0357737, 0.02163 away (tol 0.001).
+    target: "0.0574"
+    metadata: { skill: marginal-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: union-from-table
+    input: |-
+      A bike-share scheme logged yesterday's rentals by rider type and bike type:
+
+      |        | Classic | Electric | Cargo |
+      |--------|---------|----------|-------|
+      | Member | 412     | 287      | 43    |
+      | Casual | 198     | 236      | 26    |
+
+      What is the probability that a randomly chosen rental was by a member or was on an
+      electric bike (or both)? Round to four decimal places.
+    # member 742 + electric 523 - both 287 over 1202.
+    # Key: 0.8136439268 -> 0.8136
+    # Wrong (double counting): 1.05241, 0.2388 away (tol 0.001).
+    target: "0.8136"
+    metadata: { skill: union-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: conditional-given-row
+    input: |-
+      A bike-share scheme logged yesterday's rentals by rider type and bike type:
+
+      |        | Classic | Electric | Cargo |
+      |--------|---------|----------|-------|
+      | Member | 412     | 287      | 43    |
+      | Casual | 198     | 236      | 26    |
+
+      Given that a rental was by a casual rider, what is the probability that it was on an
+      electric bike? Round to four decimal places.
+    # 236/460.
+    # Key: 0.5130434783 -> 0.5130
+    # Wrong (reversed): 0.451243, 0.0618 away (tol 0.001).
+    # Wrong (joint): 0.196339, 0.3167 away (tol 0.001).
+    target: "0.5130"
+    metadata: { skill: conditional-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: conditional-given-column
+    input: |-
+      A bike-share scheme logged yesterday's rentals by rider type and bike type:
+
+      |        | Classic | Electric | Cargo |
+      |--------|---------|----------|-------|
+      | Member | 412     | 287      | 43    |
+      | Casual | 198     | 236      | 26    |
+
+      Given that a rental was on an electric bike, what is the probability that the rider
+      was a member? Round to four decimal places.
+    # 287/523.
+    # Key: 0.5487571702 -> 0.5488
+    # Wrong (reversed): 0.386792, 0.162 away (tol 0.001).
+    target: "0.5488"
+    metadata: { skill: conditional-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: independence-holds-code
+    input: |-
+      A retailer split last month's orders by day type and channel:
+
+      |         | Online | In store |
+      |---------|--------|----------|
+      | Weekday | 180    | 120      |
+      | Weekend | 96     | 64       |
+
+      Is the event "the order was placed online" independent of the event "the order
+      was placed on a weekend"? Answer with the number of the correct option:
+      1 - Yes, the two events are independent.
+      2 - No, the two events are dependent.
+      3 - The table does not contain enough information to decide.
+    # P(online) = 276/460 = 0.6; P(online | weekend) = 96/160 = 0.6 ->
+    # independent.
+    # Key: 1 -> 1
+    # Wrong (dependent): 2, 1 away (tol 0.001).
+    target: "1"
+    metadata: { skill: independence, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: independence-fails-code
+    input: |-
+      A subscription service split last year's customers by region and outcome:
+
+      |       | Renewed | Cancelled |
+      |-------|---------|-----------|
+      | North | 140     | 60        |
+      | South | 99      | 51        |
+
+      Is the event "the customer renewed" independent of the event "the customer is in
+      the South region"? Answer with the number of the correct option:
+      1 - Yes, the two events are independent.
+      2 - No, the two events are dependent.
+      3 - The table does not contain enough information to decide.
+    # P(renewed) = 239/350 = 0.6829; P(renewed | South) = 99/150 = 0.66 ->
+    # dependent.
+    # Key: 2 -> 2
+    # Wrong (independent): 1, 1 away (tol 0.001).
+    target: "2"
+    metadata: { skill: independence, provenance: synthetic, slo: SLO2, use_mode: capability }

@@ -1,0 +1,141 @@
+# rung 6: estimation on the final. Adds choosing among z and t references
+# printed together.
+version: 1
+id: st260-final-cumulative/l6-sampling-and-intervals
+title: ST 260 Final -- standard errors, margins of error and confidence bounds
+description: >
+  Eight items: the standard error of a mean and its change with the sample
+  size, margins of error for a mean (sigma known and unknown) and a proportion,
+  an upper bound for a mean, a lower bound for a proportion and an upper bound
+  from five raw values. One shared reference line lists both z and t values, so
+  picking the right one is part of each item. Tolerance 0.001; the nearest
+  wrong method is at least 0.0068 away.
+
+  Provenance: every scenario, data set, option and distractor was written for this
+  file. The skill targets derive from the course's Final Exam blueprint (ST 260,
+  Statistical Data Analysis), but no test or quiz stem, option, scenario, number
+  or answer key is reproduced, and no course asset is committed. No student work
+  and no textbook content.
+kind: verifiable
+domain: statistics
+system_prompt: >-
+  You are producing the answer key for an undergraduate introductory
+  business-statistics examination. Use exactly the convention, reference values
+  and rounding the item names. Put the final numeric answer alone on the last
+  line, with no units, no percent sign, no dollar sign, no label and no other
+  text on that line.
+scorer:
+  kind: numeric_match
+  tolerance: 0.001
+  normalisation:
+    take_last_line: true
+    strip: true
+    collapse_whitespace: true
+tags: [slo-benchmark, "slo:SLO2", "use-mode:capability", st260-final-cumulative, st260, ladder-l6, statistics, inference, confidence-intervals, calculation, quantitative-literacy]
+samples:
+  - id: standard-error-mean
+    input: |-
+      The time to process a loan application has a population standard deviation of 3.6
+      days. A random sample of 81 applications is taken. Find the standard error of the
+      sample mean. Round to four decimal places.
+    # 3.6/9.
+    # Key: 0.4 -> 0.4000
+    # Wrong (divide by n): 0.0444444, 0.3556 away (tol 0.001).
+    target: "0.4000"
+    metadata: { skill: standard-error, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: standard-error-new-n
+    input: |-
+      The standard error of a sample mean is 2.4 when the sample size is 36. What is the
+      standard error if the sample size is raised to 144? Round to four decimal places.
+    # 2.4 * sqrt(36/144).
+    # Key: 1.2 -> 1.2000
+    # Wrong (ratio without root): 0.6, 0.6 away (tol 0.001).
+    target: "1.2000"
+    metadata: { skill: standard-error, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: margin-of-error-mean-z
+    input: |-
+      Reference values: z_0.95 = 1.6449, z_0.975 = 1.9600, t_0.975,4 = 2.7764, t_0.975,39
+      = 2.0227. Use them.
+
+      A random sample of 64 bolts has a mean length of 50.3 mm. The population standard
+      deviation is 0.8 mm. What is the margin of error for a 95% confidence interval for
+      the mean length? Round to four decimal places.
+    # 1.96 * 0.8/8.
+    # Key: 0.196 -> 0.1960
+    # Wrong (z_0.95): 0.16449, 0.03151 away (tol 0.001).
+    target: "0.1960"
+    metadata: { skill: margin-of-error, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: margin-of-error-proportion
+    input: |-
+      Reference values: z_0.95 = 1.6449, z_0.975 = 1.9600, t_0.975,4 = 2.7764, t_0.975,39
+      = 2.0227. Use them.
+
+      In a random sample of 500 diners, 185 ordered dessert. What is the margin of error
+      for a 95% confidence interval for the proportion of diners who order dessert?
+      Round to four decimal places.
+    # p-hat .37; 1.96 sqrt(.37*.63/500).
+    # Key: 0.04231966351 -> 0.0423
+    # Wrong (z_0.95): 0.0355161, 0.006804 away (tol 0.001).
+    target: "0.0423"
+    metadata: { skill: margin-of-error, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: margin-of-error-t
+    input: |-
+      Reference values: z_0.95 = 1.6449, z_0.975 = 1.9600, t_0.975,4 = 2.7764, t_0.975,39
+      = 2.0227. Use them.
+
+      A random sample of 40 used cars has a mean mileage of 61.25 thousand miles and a
+      sample standard deviation of 9.48 thousand miles. What is the margin of error for
+      a 95% confidence interval for the mean mileage, in thousands of miles? Round to
+      four decimal places.
+    # t_.975,39 * 9.48/sqrt(40).
+    # Key: 3.031864697 -> 3.0319
+    # Wrong (z instead of t): 2.93788, 0.09398 away (tol 0.001).
+    target: "3.0319"
+    metadata: { skill: t-interval, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: upper-bound-mean-z
+    input: |-
+      Reference values: z_0.95 = 1.6449, z_0.975 = 1.9600, t_0.975,4 = 2.7764, t_0.975,39
+      = 2.0227. Use them.
+
+      A random sample of 50 parcels has a mean weight of 2.84 kg. The population
+      standard deviation is 0.45 kg. What is the upper bound of the 90% confidence
+      interval for the mean weight? Round to four decimal places.
+    # 2.84 + 1.6449*0.45/sqrt50.
+    # Key: 2.944680795 -> 2.9447
+    # Wrong (95%): 2.96473, 0.02005 away (tol 0.001).
+    target: "2.9447"
+    metadata: { skill: confidence-interval, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: lower-bound-proportion
+    input: |-
+      Reference values: z_0.95 = 1.6449, z_0.975 = 1.9600, t_0.975,4 = 2.7764, t_0.975,39
+      = 2.0227. Use them.
+
+      In a random sample of 720 phone owners, 468 have cracked a screen at least once.
+      What is the lower bound of the 95% confidence interval for the population
+      proportion? Round to four decimal places.
+    # p-hat .65 - 1.96 SE.
+    # Key: 0.6151598093 -> 0.6152
+    # Wrong (upper bound): 0.68484, 0.06968 away (tol 0.001).
+    target: "0.6152"
+    metadata: { skill: confidence-interval, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: upper-bound-five-points
+    input: |-
+      Reference values: z_0.95 = 1.6449, z_0.975 = 1.9600, t_0.975,4 = 2.7764, t_0.975,39
+      = 2.0227. Use them.
+
+      Five randomly chosen packs of printer paper, from a population known to be normal,
+      weighed 41.5, 38.2, 44.9, 40.1, 43.3 ounces above a reference weight. What is the
+      upper bound of the 95% confidence interval for the mean? Use the sample standard
+      deviation. Round to four decimal places.
+    # mean 41.600; s 2.62679; + t_.975,4 s/sqrt5.
+    # Key: 44.86153151 -> 44.8615
+    # Wrong (z instead of t): 43.9025, 0.9591 away (tol 0.001).
+    target: "44.8615"
+    metadata: { skill: t-interval-raw-data, provenance: synthetic, slo: SLO2, use_mode: capability }

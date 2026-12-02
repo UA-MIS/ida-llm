@@ -1,0 +1,200 @@
+# rung 1: recognition. Floor rung: single-concept recall with five options, so
+# the guessing floor is 0.20.
+version: 1
+id: st260-test3-inference-regression/l1-inference-concepts
+title: ST 260 Test 3 -- hypothesis-testing, interval and correlation concepts
+description: >
+  Twelve five-option items: Type I and Type II errors and the correct
+  decision, the p-value and critical-value decision rules, what a critical
+  value depends on, z versus t for an interval, how the confidence level
+  changes an interval's width, reading a correlation coefficient, and writing
+  the alternative hypothesis. (The course asks several of these as matching or
+  true/false items; here each is one forced-choice item.)
+
+  Provenance: every scenario, data set, option and distractor was written for this
+  file. The skill targets derive from the course's Test 3 blueprint (ST 260,
+  Statistical Data Analysis), but no test or quiz stem, option, scenario, number
+  or answer key is reproduced, and no course asset is committed. No student work
+  and no textbook content.
+kind: verifiable
+domain: statistics
+system_prompt: >-
+  You are answering a multiple-choice item from an undergraduate introductory
+  business-statistics examination. Exactly one option is correct. You may
+  reason briefly first, but you must then put the letter of the correct option
+  alone on the last line, with no punctuation and no other text on that line.
+scorer:
+  kind: exact_match
+  normalisation:
+    take_last_line: true
+    strip: true
+    collapse_whitespace: true
+    strip_punctuation: true
+    lowercase: true
+tags: [slo-benchmark, "slo:SLO9", "use-mode:capability", st260-test3-inference-regression, st260, ladder-l1, statistics, inference, hypothesis-testing, correlation, forced-choice, business-knowledge]
+samples:
+  - id: type-one-error
+    input: |-
+      A bank tests H0: the new fraud filter flags no more transactions than the old one.
+      The sample leads the analyst to reject H0, but in truth the new filter flags exactly
+      as many transactions as the old one. What has happened?
+      A) A Type I error
+      B) A Type II error
+      C) No error; the decision is correct
+      D) Both a Type I and a Type II error
+      E) It cannot be classified
+    # A. Rejecting a true null hypothesis is a Type I error (a false positive).
+    target: "A"
+    metadata: { skill: error-types, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: type-two-error
+    input: |-
+      A dairy tests H0: the mean fat content of its milk equals the labelled 3.5%. The
+      sample does not lead to rejecting H0, but in truth the mean fat content is 3.3%.
+      What has happened?
+      A) A Type I error
+      B) A Type II error
+      C) No error; the decision is correct
+      D) Both a Type I and a Type II error
+      E) It cannot be classified
+    # B. Failing to reject a false null hypothesis is a Type II error.
+    target: "B"
+    metadata: { skill: error-types, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: correct-rejection
+    input: |-
+      A gym tests H0: average weekly visits per member are at most 2. The sample leads to
+      rejecting H0, and in truth members average 2.6 visits a week. What has happened?
+      A) A Type I error
+      B) A Type II error
+      C) No error; the decision is correct
+      D) Both a Type I and a Type II error
+      E) It cannot be classified
+    # C. Rejecting a false null hypothesis is the correct decision.
+    target: "C"
+    metadata: { skill: error-types, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: p-value-below-alpha
+    input: |-
+      A hypothesis test at significance level alpha = 0.05 gives a p-value of 0.031. What
+      is the correct decision?
+      A) Reject the null hypothesis
+      B) Fail to reject the null hypothesis
+      C) Accept the null hypothesis as proven true
+      D) Reject the alternative hypothesis
+      E) No decision is possible without the critical value
+    # A. p-value < alpha -> reject H0. E is wrong: the p-value rule alone decides.
+    target: "A"
+    metadata: { skill: decision-rule, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: p-value-above-alpha
+    input: |-
+      A hypothesis test at significance level alpha = 0.05 gives a p-value of 0.083. What
+      is the correct decision?
+      A) Reject the null hypothesis
+      B) Fail to reject the null hypothesis
+      C) Accept the alternative hypothesis
+      D) Reject both hypotheses
+      E) Conclude that the null hypothesis has been proven true
+    # B. p-value > alpha -> fail to reject H0. E overstates: failing to reject is
+    # not proof.
+    target: "B"
+    metadata: { skill: decision-rule, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: test-statistic-vs-critical
+    input: |-
+      In a left-tailed z test the critical value is -1.6449 and the test statistic is
+      -2.41. What is the correct decision?
+      A) Fail to reject, because -2.41 is less than -1.6449
+      B) Reject, because the test statistic lies beyond the critical value, in the rejection region
+      C) Fail to reject, because the test statistic is negative
+      D) Reject, because the test statistic is negative
+      E) No decision is possible without the p-value
+    # B. -2.41 lies past -1.6449, inside the rejection region, on the rejection
+    # side, so reject.
+    target: "B"
+    metadata: { skill: decision-rule, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: critical-value-inputs
+    input: |-
+      Which information is needed, and is enough, to find the critical value of a z test?
+      A) The test statistic and the sample size
+      B) The significance level alpha and whether the test is left-tailed, right-tailed or two-tailed
+      C) The sample mean and the population standard deviation
+      D) The p-value and alpha
+      E) The test statistic alone
+    # B. The critical value marks where the rejection region begins; it depends
+    # only on alpha and the tail(s), never on the sample.
+    target: "B"
+    metadata: { skill: critical-value, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: t-versus-z
+    input: |-
+      A random sample of 25 bags is drawn from a population known to be normal. The
+      population standard deviation is unknown, and the sample standard deviation is used
+      in its place. Which distribution should the confidence interval for the mean use?
+      A) The standard normal (z) distribution
+      B) The t distribution with 25 degrees of freedom
+      C) The t distribution with 24 degrees of freedom
+      D) The binomial distribution
+      E) The exponential distribution
+    # C. sigma unknown -> t with n - 1 = 24 degrees of freedom. B is the off-by-
+    # one trap.
+    target: "C"
+    metadata: { skill: interval-method, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: confidence-level-width
+    input: |-
+      An analyst rebuilds a confidence interval for a mean from the same sample, raising
+      the confidence level from 90% to 99%. What happens to the interval?
+      A) It becomes narrower
+      B) It becomes wider
+      C) It stays the same width
+      D) It shifts to the right
+      E) It is centred on a different sample mean
+    # B. Higher confidence needs a larger critical value, so the margin of error
+    # grows.
+    target: "B"
+    metadata: { skill: interval-meaning, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: positive-correlation-expectation
+    input: |-
+      Over the past year, the daily energy output of two solar farms in the same valley
+      has a correlation coefficient of +0.91. If the first farm's output rises tomorrow,
+      what would you expect of the second farm's output?
+      A) Expect it to rise
+      B) Expect it to fall
+      C) Expect no change, because correlation says nothing about direction
+      D) Expect it to fall by 91%
+      E) Expect it to rise by exactly 91%
+    # A. A strong positive r means the two tend to move in the same direction; it
+    # does not give the size of the move (E).
+    target: "A"
+    metadata: { skill: correlation-meaning, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: near-zero-correlation
+    input: |-
+      The correlation coefficient between employees' shoe sizes and their monthly sales is
+      -0.04. Which statement is best supported?
+      A) There is a strong negative linear relationship
+      B) There is essentially no linear relationship
+      C) Larger shoe sizes cause lower sales
+      D) There is a strong positive linear relationship
+      E) The data must contain an error, because r cannot be negative
+    # B. r close to 0 indicates little or no linear association.
+    target: "B"
+    metadata: { skill: correlation-meaning, provenance: synthetic, slo: SLO9, use_mode: capability }
+
+  - id: alternative-hypothesis-form
+    input: |-
+      A juice maker wants evidence that the mean fill of its bottles is greater than 500
+      mL. Which alternative hypothesis matches that claim?
+      A) HA: mu = 500
+      B) HA: mu < 500
+      C) HA: mu > 500
+      D) HA: mu >= 500
+      E) HA: mu != 500
+    # C. The claim to be supported goes in HA as a strict inequality; >= belongs
+    # to a null hypothesis, not an alternative.
+    target: "C"
+    metadata: { skill: hypothesis-setup, provenance: synthetic, slo: SLO9, use_mode: capability }

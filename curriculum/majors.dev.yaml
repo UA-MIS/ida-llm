@@ -39,8 +39,10 @@ majors:
   classes:
   - course: ST 260
     task_families:
-    - demo-st260-u1
-    - demo-st260-u2
+    - st260-test1-data-probability
+    - st260-test2-distributions-clt
+    - st260-test3-inference-regression
+    - st260-final-cumulative
 - id: economics
   name: Economics
   department: Economics, Finance, and Legal Studies

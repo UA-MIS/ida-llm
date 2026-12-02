@@ -39,11 +39,11 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 # (title, covers, blurb, slo). The family for unit N of a class is
 # demo-<ckey>-u<N>, derived below, so the spec is the only thing to edit.
 #
-# MIS 200 and OM 300 are ABSENT on purpose: they are the REAL classes, their units
-# live in the committed frontend taxonomy and their families are real. (OM 300 had
-# demo-om300-u1/u2 here until its four exam families landed; a demo entry for it
-# would be merged over the real units on dev and would shadow them, so it must not
-# come back.) These are the OTHER
+# MIS 200, OM 300 and ST 260 are ABSENT on purpose: they are the REAL classes, their
+# units live in curriculum/units.yaml and their families are real. (OM 300 had
+# demo-om300-u1/u2 here, and ST 260 had demo-st260-u1/u2, until their exam families
+# landed; a demo entry for either would claim demo families for a real class on dev
+# and shadow its real ones, so it must not come back.) These are the OTHER
 # classes the dev site fills with illustrative data. Every class here already
 # exists in curriculum/majors.yaml; MIS 221 / MIS 330 are the only two the real
 # coverage map does not list, so they get a dev-only coverage row (below).
@@ -60,20 +60,6 @@ DEMO_UNITS: dict[str, list[tuple[str, list[str], str, str]]] = {
             "Transaction analysis",
             ["Debits and credits", "Journal entries", "Trial balance"],
             "Recording business transactions and reading their effect on the books.",
-            "SLO2",
-        ),
-    ],
-    "ST 260": [
-        (
-            "Descriptive statistics",
-            ["Centre and spread", "Distributions", "Reading a dataset"],
-            "Summarising a business dataset before any inference is drawn from it.",
-            "SLO2",
-        ),
-        (
-            "Probability and inference",
-            ["Sampling", "Confidence intervals", "Hypothesis tests"],
-            "Reasoning from a sample to a claim about the population behind it.",
             "SLO2",
         ),
     ],
@@ -361,7 +347,7 @@ def write_units_dev(path: pathlib.Path) -> None:
     by the same seed/load path majors do. This replaced the frontend's old
     generated demo taxonomy and its merge (admin-console design 4.5). Real classes come
     first and are copied verbatim; a demo entry never shadows a real class
-    (``test_dev_curriculum`` pins that MIS 200 and OM 300 have none)."""
+    (``test_dev_curriculum`` pins that MIS 200, OM 300 and ST 260 have none)."""
     doc = yaml.safe_load((REPO / "curriculum" / "units.yaml").read_text())
     for course, units in demo_units().items():
         doc["classes"].setdefault(course, units)

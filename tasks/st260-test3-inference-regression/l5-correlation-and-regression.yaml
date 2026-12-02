@@ -1,0 +1,159 @@
+# rung 5: bivariate data. Adds SEVERAL INTERMEDIATE SUMS (means, cross
+# products,
+# sums of squares) before a single reported number, and the sign convention of
+# a
+# residual.
+version: 1
+id: st260-test3-inference-regression/l5-correlation-and-regression
+title: ST 260 Test 3 -- covariance, correlation, the least-squares line and residuals
+description: >
+  Nine items: sample covariance and correlation for a positive and for a
+  negative relationship, the least-squares slope and intercept, a predicted
+  value from a given line, and two residuals (actual minus predicted, one
+  positive and one negative). Tolerance 0.001; the nearest wrong method (the
+  population divisor, a flipped sign, the other regression) is at least
+  0.0285 away.
+
+  Provenance: every scenario, data set, option and distractor was written for this
+  file. The skill targets derive from the course's Test 3 blueprint (ST 260,
+  Statistical Data Analysis), but no test or quiz stem, option, scenario, number
+  or answer key is reproduced, and no course asset is committed. No student work
+  and no textbook content.
+kind: verifiable
+domain: statistics
+system_prompt: >-
+  You are producing the answer key for an undergraduate introductory
+  business-statistics examination. Use exactly the convention, reference values
+  and rounding the item names. Put the final numeric answer alone on the last
+  line, with no units, no percent sign, no dollar sign, no label and no other
+  text on that line.
+scorer:
+  kind: numeric_match
+  tolerance: 0.001
+  normalisation:
+    take_last_line: true
+    strip: true
+    collapse_whitespace: true
+tags: [slo-benchmark, "slo:SLO2", "use-mode:capability", st260-test3-inference-regression, st260, ladder-l5, statistics, correlation, regression, calculation, quantitative-literacy]
+samples:
+  - id: sample-covariance
+    input: |-
+      Calculate the sample covariance of x and y for these paired data. Round to four
+      decimal places.
+
+      | x | 2 | 4 | 5 | 7 | 9 |
+      |---|---|---|---|---|---|
+      | y | 11 | 15 | 14 | 21 | 24 |
+    # means 5.4, 17.0; sum of cross products / 4.
+    # Key: 14 -> 14.0000
+    # Wrong (population divisor): 11.2, 2.8 away (tol 0.001).
+    target: "14.0000"
+    metadata: { skill: covariance, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: correlation-coefficient
+    input: |-
+      Calculate the correlation coefficient r between x and y for these paired data.
+      Round to four decimal places.
+
+      | x | 2 | 4 | 5 | 7 | 9 |
+      |---|---|---|---|---|---|
+      | y | 11 | 15 | 14 | 21 | 24 |
+    # cov / (s_x s_y).
+    # Key: 0.9706086907 -> 0.9706
+    # Wrong (r squared): 0.942081, 0.02853 away (tol 0.001).
+    target: "0.9706"
+    metadata: { skill: correlation, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: least-squares-slope
+    input: |-
+      Find the slope of the least-squares regression line predicting y from x for these
+      paired data. Round to four decimal places.
+
+      | x | 2 | 4 | 5 | 7 | 9 |
+      |---|---|---|---|---|---|
+      | y | 11 | 15 | 14 | 21 | 24 |
+    # cov / s_x^2.
+    # Key: 1.917808219 -> 1.9178
+    # Wrong (x on y slope): 0.491228, 1.427 away (tol 0.001).
+    # Wrong (r): 0.970609, 0.9472 away (tol 0.001).
+    target: "1.9178"
+    metadata: { skill: regression-line, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: least-squares-intercept
+    input: |-
+      Find the y-intercept of the least-squares regression line predicting y from x for
+      these paired data. Round to four decimal places.
+
+      | x | 2 | 4 | 5 | 7 | 9 |
+      |---|---|---|---|---|---|
+      | y | 11 | 15 | 14 | 21 | 24 |
+    # ybar - b1 xbar = 17.0 - 1.91781*5.4.
+    # Key: 6.643835616 -> 6.6438
+    # Wrong (ybar): 17, 10.36 away (tol 0.001).
+    target: "6.6438"
+    metadata: { skill: regression-line, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: predicted-output
+    input: |-
+      A best-fit line for a data set not shown has slope 1.87 and y-intercept 3.42. One
+      recovered data point has input x = 12.5 and output y = 29.10.
+
+      What is the predicted output at x = 12.5? Round to four decimal places.
+    # 3.42 + 1.87*12.5.
+    # Key: 26.795 -> 26.7950
+    # Wrong (actual y): 29.1, 2.305 away (tol 0.001).
+    target: "26.7950"
+    metadata: { skill: prediction, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: residual-at-point
+    input: |-
+      A best-fit line for a data set not shown has slope 1.87 and y-intercept 3.42. One
+      recovered data point has input x = 12.5 and output y = 29.10.
+
+      What is the error (residual = actual minus predicted) at x = 12.5? Round to four
+      decimal places, keeping the sign.
+    # 29.10 - 26.795.
+    # Key: 2.305 -> 2.3050
+    # Wrong (predicted minus actual): -2.305, 4.61 away (tol 0.001).
+    target: "2.3050"
+    metadata: { skill: residual, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: residual-negative
+    input: |-
+      A regression of weekly sales (in $1000s) on advertising spend (in $1000s) gives the
+      line y-hat = 12.6 + 3.15x. One week had advertising spend 4.0 and sales of 23.8.
+      What is the residual (actual minus predicted) for that week? Round to four decimal
+      places, keeping the sign.
+    # 23.8 - 25.2.
+    # Key: -1.4 -> -1.4000
+    # Wrong (sign flipped): 1.4, 2.8 away (tol 0.001).
+    target: "-1.4000"
+    metadata: { skill: residual, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: covariance-negative-relationship
+    input: |-
+      Calculate the sample covariance of x and y for these paired data. Round to four
+      decimal places, keeping the sign.
+
+      | x | 3 | 6 | 8 | 11 |
+      |---|---|---|---|---|
+      | y | 40 | 34 | 33 | 25 |
+    # means 7.0, 33.0; / 3.
+    # Key: -20.33333333 -> -20.3333
+    # Wrong (population divisor): -15.25, 5.083 away (tol 0.001).
+    target: "-20.3333"
+    metadata: { skill: covariance, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: correlation-negative-relationship
+    input: |-
+      Calculate the correlation coefficient r between x and y for these paired data.
+      Round to four decimal places, keeping the sign.
+
+      | x | 3 | 6 | 8 | 11 |
+      |---|---|---|---|---|
+      | y | 40 | 34 | 33 | 25 |
+    # cov / (s_x s_y).
+    # Key: -0.9798011635 -> -0.9798
+    # Wrong (sign dropped): 0.979801, 1.96 away (tol 0.001).
+    target: "-0.9798"
+    metadata: { skill: correlation, provenance: synthetic, slo: SLO2, use_mode: capability }

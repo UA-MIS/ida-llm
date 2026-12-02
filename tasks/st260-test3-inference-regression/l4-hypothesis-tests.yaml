@@ -1,0 +1,181 @@
+# rung 4: one-sample z tests. Adds READING THE HYPOTHESES to pick the tail(s)
+# before any number is computed.
+version: 1
+id: st260-test3-inference-regression/l4-hypothesis-tests
+title: ST 260 Test 3 -- critical values, z test statistics, p-values and decisions
+description: >
+  Ten items: right-, left- and two-tailed critical values; left-, two- and
+  right-tailed test statistics; right-, two- and left-tailed p-values; and a
+  reject / fail-to-reject decision answered as an option number. Critical-value
+  and p-value items print the reference values they need. Tolerance 0.001; the
+  nearest wrong method (the other tail rule, or sigma in place of the standard
+  error) is at least 0.0122 away.
+
+  Provenance: every scenario, data set, option and distractor was written for this
+  file. The skill targets derive from the course's Test 3 blueprint (ST 260,
+  Statistical Data Analysis), but no test or quiz stem, option, scenario, number
+  or answer key is reproduced, and no course asset is committed. No student work
+  and no textbook content.
+kind: verifiable
+domain: statistics
+system_prompt: >-
+  You are producing the answer key for an undergraduate introductory
+  business-statistics examination. Use exactly the convention, reference values
+  and rounding the item names. Put the final numeric answer alone on the last
+  line, with no units, no percent sign, no dollar sign, no label and no other
+  text on that line.
+scorer:
+  kind: numeric_match
+  tolerance: 0.001
+  normalisation:
+    take_last_line: true
+    strip: true
+    collapse_whitespace: true
+tags: [slo-benchmark, "slo:SLO2", "use-mode:capability", st260-test3-inference-regression, st260, ladder-l4, statistics, inference, hypothesis-testing, calculation, quantitative-literacy]
+samples:
+  - id: critical-value-right-tail
+    input: |-
+      Critical-value references (standard normal, z_p has P(Z <= z_p) = p): z_0.9 =
+      1.2816, z_0.95 = 1.6449, z_0.975 = 1.9600, z_0.99 = 2.3263, z_0.995 = 2.5758. Use
+      them.
+
+      Consider H0: mu <= 120 versus HA: mu > 120, tested with a z test at alpha = 0.05.
+      A sample of 50 has mean 123.1, and the population standard deviation is 11. What
+      is the critical value (where the rejection region begins)? Round to four decimal
+      places.
+    # Right tail, alpha .05 -> z_.95.
+    # Key: 1.6449 -> 1.6449
+    # Wrong (two-tailed value): 1.96, 0.3151 away (tol 0.001).
+    # Wrong (test statistic): 1.99276, 0.3479 away (tol 0.001).
+    target: "1.6449"
+    metadata: { skill: critical-value, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: critical-value-left-tail
+    input: |-
+      Critical-value references (standard normal, z_p has P(Z <= z_p) = p): z_0.9 =
+      1.2816, z_0.95 = 1.6449, z_0.975 = 1.9600, z_0.99 = 2.3263, z_0.995 = 2.5758. Use
+      them.
+
+      Consider H0: mu >= 8.0 versus HA: mu < 8.0, tested with a z test at alpha = 0.01.
+      What is the critical value (where the rejection region begins)? Round to four
+      decimal places, keeping the sign.
+    # Left tail, alpha .01 -> -z_.99.
+    # Key: -2.3263 -> -2.3263
+    # Wrong (sign dropped): 2.3263, 4.653 away (tol 0.001).
+    # Wrong (two-tailed): -2.5758, 0.2495 away (tol 0.001).
+    target: "-2.3263"
+    metadata: { skill: critical-value, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: critical-value-two-tail
+    input: |-
+      Critical-value references (standard normal, z_p has P(Z <= z_p) = p): z_0.9 =
+      1.2816, z_0.95 = 1.6449, z_0.975 = 1.9600, z_0.99 = 2.3263, z_0.995 = 2.5758. Use
+      them.
+
+      Consider H0: mu = 45 versus HA: mu != 45, tested with a z test at alpha = 0.01.
+      What is the positive critical value (where the upper rejection region begins)?
+      Round to four decimal places.
+    # alpha/2 = .005 per tail -> z_.995.
+    # Key: 2.5758 -> 2.5758
+    # Wrong (one-tailed): 2.3263, 0.2495 away (tol 0.001).
+    target: "2.5758"
+    metadata: { skill: critical-value, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: test-statistic-left-tail
+    input: |-
+      Consider H0: mu >= 64 versus HA: mu < 64. A random sample of 36 has mean 61.3, and
+      the population standard deviation is 9. Let alpha = 0.05. What is the z test
+      statistic? Round to four decimal places, keeping the sign.
+    # (61.3-64)/(9/6).
+    # Key: -1.8 -> -1.8000
+    # Wrong (sigma not SE): -0.3, 1.5 away (tol 0.001).
+    # Wrong (sign dropped): 1.8, 3.6 away (tol 0.001).
+    target: "-1.8000"
+    metadata: { skill: test-statistic, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: test-statistic-two-tail
+    input: |-
+      Consider H0: mu = 250 versus HA: mu != 250. A random sample of 100 has mean 254.2,
+      and the population standard deviation is 20. Let alpha = 0.05. What is the z test
+      statistic? Round to four decimal places.
+    # (254.2-250)/(20/10).
+    # Key: 2.1 -> 2.1000
+    # Wrong (divide by n): 21, 18.9 away (tol 0.001).
+    target: "2.1000"
+    metadata: { skill: test-statistic, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: test-statistic-right-tail
+    input: |-
+      Consider H0: mu <= 17.9 versus HA: mu > 17.9. A random sample of 45 has mean 18.7,
+      and the population standard deviation is 2.6. Let alpha = 0.10. What is the z test
+      statistic? Round to four decimal places.
+    # 0.8/(2.6/sqrt 45).
+    # Key: 2.064062748 -> 2.0641
+    # Wrong (sigma not SE): 0.307692, 1.756 away (tol 0.001).
+    target: "2.0641"
+    metadata: { skill: test-statistic, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: p-value-right-tail
+    input: |-
+      Reference values (standard normal, Φ(z) = P(Z <= z)): Φ(1.20) = 0.8849, Φ(1.60) =
+      0.9452, Φ(1.80) = 0.9641, Φ(2.10) = 0.9821, Φ(2.25) = 0.9878, Φ(2.40) = 0.9918. Use
+      them.
+
+      Consider H0: mu <= 40 versus HA: mu > 40. A random sample of 81 has mean 41.8, and
+      the population standard deviation is 9. Let alpha = 0.05. What is the p-value of
+      the z test? Round to four decimal places.
+    # z = 1.8; 1 - 0.9641.
+    # Key: 0.0359 -> 0.0359
+    # Wrong (left area): 0.9641, 0.9282 away (tol 0.001).
+    # Wrong (two-tailed): 0.0718, 0.0359 away (tol 0.001).
+    target: "0.0359"
+    metadata: { skill: p-value, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: p-value-two-tail
+    input: |-
+      Reference values (standard normal, Φ(z) = P(Z <= z)): Φ(1.20) = 0.8849, Φ(1.60) =
+      0.9452, Φ(1.80) = 0.9641, Φ(2.10) = 0.9821, Φ(2.25) = 0.9878, Φ(2.40) = 0.9918. Use
+      them.
+
+      Consider H0: mu = 12.0 versus HA: mu != 12.0. A random sample of 64 has mean
+      11.55, and the population standard deviation is 1.6. Let alpha = 0.05. What is the
+      p-value of the z test? Round to four decimal places.
+    # z = -0.45/0.2 = -2.25; 2(1 - 0.9878).
+    # Key: 0.0244 -> 0.0244
+    # Wrong (one tail only): 0.0122, 0.0122 away (tol 0.001).
+    target: "0.0244"
+    metadata: { skill: p-value, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: p-value-left-tail
+    input: |-
+      Reference values (standard normal, Φ(z) = P(Z <= z)): Φ(1.20) = 0.8849, Φ(1.60) =
+      0.9452, Φ(1.80) = 0.9641, Φ(2.10) = 0.9821, Φ(2.25) = 0.9878, Φ(2.40) = 0.9918. Use
+      them.
+
+      Consider H0: mu >= 5.0 versus HA: mu < 5.0. A random sample of 100 has mean 4.84,
+      and the population standard deviation is 1.0. Let alpha = 0.05. What is the
+      p-value of the z test? Round to four decimal places.
+    # z = -1.6; P(Z < -1.6) = 1 - Φ(1.6).
+    # Key: 0.0548 -> 0.0548
+    # Wrong (Φ(1.6)): 0.9452, 0.8904 away (tol 0.001).
+    # Wrong (two-tailed): 0.1096, 0.0548 away (tol 0.001).
+    target: "0.0548"
+    metadata: { skill: p-value, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: decision-code
+    input: |-
+      Critical-value references (standard normal, z_p has P(Z <= z_p) = p): z_0.9 =
+      1.2816, z_0.95 = 1.6449, z_0.975 = 1.9600, z_0.99 = 2.3263, z_0.995 = 2.5758. Use
+      them.
+
+      Consider H0: mu = 250 versus HA: mu != 250, tested at alpha = 0.01. A random
+      sample of 100 has mean 254.2, and the population standard deviation is 20. Answer
+      with the number of the correct decision:
+      1 - Reject the null hypothesis.
+      2 - Fail to reject the null hypothesis.
+    # z = 2.1; two-tailed critical value at .01 is 2.5758; |2.1| < 2.5758 -> fail
+    # to reject.
+    # Key: 2 -> 2
+    # Wrong (reject): 1, 1 away (tol 0.001).
+    target: "2"
+    metadata: { skill: decision-rule, provenance: synthetic, slo: SLO2, use_mode: capability }

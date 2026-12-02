@@ -1,0 +1,168 @@
+# rung 5: the normal model. Adds STANDARDISING plus TAIL AND SYMMETRY
+# reasoning
+# against a reference table that lists only positive z values.
+version: 1
+id: st260-test2-distributions-clt/l5-normal-distribution
+title: ST 260 Test 2 -- z-scores, normal probabilities and inverse-normal cutoffs
+description: >
+  Nine items: a z-score; probabilities above, below and between values of a
+  normal variable; two standard-normal interval probabilities that need the
+  symmetry of the curve; and three inverse-normal cutoffs (a top share, a
+  bottom share and a left area). The course reads normal probabilities from a
+  spreadsheet; here every item prints the reference values it needs, and the
+  key is computed from those printed values. Tolerance 0.01 (the cutoffs are
+  two-decimal values; a model using unrounded z values stays inside it); the
+  nearest wrong tail is at least 0.547 away.
+
+  Provenance: every scenario, data set, option and distractor was written for this
+  file. The skill targets derive from the course's Test 2 blueprint (ST 260,
+  Statistical Data Analysis), but no test or quiz stem, option, scenario, number
+  or answer key is reproduced, and no course asset is committed. No student work
+  and no textbook content.
+kind: verifiable
+domain: statistics
+system_prompt: >-
+  You are producing the answer key for an undergraduate introductory
+  business-statistics examination. Use exactly the convention, reference values
+  and rounding the item names. Put the final numeric answer alone on the last
+  line, with no units, no percent sign, no dollar sign, no label and no other
+  text on that line.
+scorer:
+  kind: numeric_match
+  tolerance: 0.01
+  normalisation:
+    take_last_line: true
+    strip: true
+    collapse_whitespace: true
+tags: [slo-benchmark, "slo:SLO2", "use-mode:capability", st260-test2-distributions-clt, st260, ladder-l5, statistics, probability-distributions, normal-distribution, calculation, quantitative-literacy]
+samples:
+  - id: z-score
+    input: |-
+      Scores on a forklift-certification exam are normally distributed with mean 82.4
+      and standard deviation 6.5. A candidate scores 73.3. What is the candidate's
+      z-score? Round to four decimal places, keeping the sign.
+    # (73.3-82.4)/6.5.
+    # Key: -1.4 -> -1.4000
+    # Wrong (sign dropped): 1.4, 2.8 away (tol 0.01).
+    target: "-1.4000"
+    metadata: { skill: z-score, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: normal-prob-above
+    input: |-
+      Reference values (standard normal, Φ(z) = P(Z <= z)): Φ(0.25) = 0.5987, Φ(0.50) =
+      0.6915, Φ(0.75) = 0.7734, Φ(1.00) = 0.8413, Φ(1.25) = 0.8944, Φ(1.50) = 0.9332,
+      Φ(1.75) = 0.9599, Φ(2.00) = 0.9772. Use the reference values given.
+
+      The weight of a packaged salad is normally distributed with mean 48 g and
+      standard deviation 8 g. What is the probability that a package weighs more than
+      60 g? Round to four decimal places.
+    # z = 1.5; 1 - 0.9332.
+    # Key: 0.0668 -> 0.0668
+    # Wrong (left tail): 0.9332, 0.8664 away (tol 0.01).
+    target: "0.0668"
+    metadata: { skill: normal-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: normal-prob-below-mean-side
+    input: |-
+      Reference values (standard normal, Φ(z) = P(Z <= z)): Φ(0.25) = 0.5987, Φ(0.50) =
+      0.6915, Φ(0.75) = 0.7734, Φ(1.00) = 0.8413, Φ(1.25) = 0.8944, Φ(1.50) = 0.9332,
+      Φ(1.75) = 0.9599, Φ(2.00) = 0.9772. Use the reference values given.
+
+      The daily output of a bottling line is normally distributed with mean 210 crates
+      and standard deviation 20 crates. What is the probability that a day's output is
+      below 195 crates? Round to four decimal places.
+    # z = -0.75; P = 1 - Φ(0.75).
+    # Key: 0.2266 -> 0.2266
+    # Wrong (Φ(0.75) used directly): 0.7734, 0.5468 away (tol 0.01).
+    target: "0.2266"
+    metadata: { skill: normal-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: normal-prob-between
+    input: |-
+      Reference values (standard normal, Φ(z) = P(Z <= z)): Φ(0.25) = 0.5987, Φ(0.50) =
+      0.6915, Φ(0.75) = 0.7734, Φ(1.00) = 0.8413, Φ(1.25) = 0.8944, Φ(1.50) = 0.9332,
+      Φ(1.75) = 0.9599, Φ(2.00) = 0.9772. Use the reference values given.
+
+      The thickness of a laminated sheet is normally distributed with mean 3.2 mm and
+      standard deviation 0.4 mm. What is the probability that a sheet is between 2.9 mm
+      and 3.7 mm thick? Round to four decimal places.
+    # z = -0.75 and 1.25; 0.8944 - 0.2266.
+    # Key: 0.6678 -> 0.6678
+    # Wrong (Φ(1.25)-Φ(0.75)): 0.121, 0.5468 away (tol 0.01).
+    target: "0.6678"
+    metadata: { skill: normal-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: standard-normal-two-sided-interval
+    input: |-
+      Reference values (standard normal, Φ(z) = P(Z <= z)): Φ(0.25) = 0.5987, Φ(0.50) =
+      0.6915, Φ(0.75) = 0.7734, Φ(1.00) = 0.8413, Φ(1.25) = 0.8944, Φ(1.50) = 0.9332,
+      Φ(1.75) = 0.9599, Φ(2.00) = 0.9772. Use the reference values given.
+
+      For a standard normal random variable Z, what is P(-1.00 < Z < 2.00)? Round to
+      four decimal places.
+    # 0.8413 - (1 - 0.9772).
+    # Key: 0.8185 -> 0.8185
+    # Wrong (Φ(2)-Φ(1)): 0.1359, 0.6826 away (tol 0.01).
+    target: "0.8185"
+    metadata: { skill: standard-normal, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: standard-normal-right-of-negative
+    input: |-
+      Reference values (standard normal, Φ(z) = P(Z <= z)): Φ(0.25) = 0.5987, Φ(0.50) =
+      0.6915, Φ(0.75) = 0.7734, Φ(1.00) = 0.8413, Φ(1.25) = 0.8944, Φ(1.50) = 0.9332,
+      Φ(1.75) = 0.9599, Φ(2.00) = 0.9772. Use the reference values given.
+
+      For a standard normal random variable Z, what is P(Z > -1.75)? Round to four
+      decimal places.
+    # symmetry: P(Z > -1.75) = Φ(1.75).
+    # Key: 0.9599 -> 0.9599
+    # Wrong (1 - Φ(1.75)): 0.0401, 0.9198 away (tol 0.01).
+    target: "0.9599"
+    metadata: { skill: standard-normal, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: inverse-normal-top-share
+    input: |-
+      Reference values (standard normal, z_p is the value with P(Z <= z_p) = p): z_0.8 =
+      0.8416, z_0.9 = 1.2816, z_0.95 = 1.6449, z_0.975 = 1.9600. Use the reference values
+      given.
+
+      Monthly data usage per customer is normally distributed with mean 520 GB and
+      standard deviation 75 GB. Above what usage are the top 10% of customers? Round
+      to two decimal places.
+    # 520 + 1.2816 * 75.
+    # Key: 616.12 -> 616.12
+    # Wrong (wrong tail): 423.88, 192.2 away (tol 0.01).
+    # Wrong (z_0.95): 643.368, 27.25 away (tol 0.01).
+    target: "616.12"
+    metadata: { skill: inverse-normal, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: inverse-normal-bottom-share
+    input: |-
+      Reference values (standard normal, z_p is the value with P(Z <= z_p) = p): z_0.8 =
+      0.8416, z_0.9 = 1.2816, z_0.95 = 1.6449, z_0.975 = 1.9600. Use the reference values
+      given.
+
+      The time to assemble a desk is normally distributed with mean 42 minutes and
+      standard deviation 6 minutes. Below what time do the fastest 5% of assemblies
+      fall? Round to two decimal places.
+    # 42 - 1.6449 * 6.
+    # Key: 32.1306 -> 32.13
+    # Wrong (upper tail): 51.8694, 19.74 away (tol 0.01).
+    # Wrong (z_0.975): 30.24, 1.891 away (tol 0.01).
+    target: "32.13"
+    metadata: { skill: inverse-normal, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: inverse-normal-left-area
+    input: |-
+      Reference values (standard normal, z_p is the value with P(Z <= z_p) = p): z_0.8 =
+      0.8416, z_0.9 = 1.2816, z_0.95 = 1.6449, z_0.975 = 1.9600. Use the reference values
+      given.
+
+      The length of a customer-service call is normally distributed with mean 9.5
+      minutes and standard deviation 2.4 minutes. What call length is longer than 80%
+      of all calls? Round to two decimal places.
+    # 9.5 + 0.8416 * 2.4.
+    # Key: 11.51984 -> 11.52
+    # Wrong (wrong tail): 7.48016, 4.04 away (tol 0.01).
+    target: "11.52"
+    metadata: { skill: inverse-normal, provenance: synthetic, slo: SLO2, use_mode: capability }

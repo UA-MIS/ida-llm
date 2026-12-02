@@ -1,0 +1,165 @@
+# rung 2: read and summarise a discrete probability table. Adds an IMPLIED
+# QUANTITY: one probability is missing and must be recovered from the
+# sum-to-one rule before anything else.
+version: 1
+id: st260-test2-distributions-clt/l2-discrete-distribution-tables
+title: ST 260 Test 2 -- probabilities, expected value and spread from a discrete table
+description: >
+  Eight items on two tables, each with one probability left blank: a point
+  probability, an at-least probability and an interval probability, the
+  expected value, the variance and the standard deviation, and the expected
+  value and standard deviation of a net gain that can be negative. Variance and
+  standard deviation are the population (probability-weighted) forms.
+  Tolerance 0.001; the nearest wrong method is at least 0.13 away.
+
+  Provenance: every scenario, data set, option and distractor was written for this
+  file. The skill targets derive from the course's Test 2 blueprint (ST 260,
+  Statistical Data Analysis), but no test or quiz stem, option, scenario, number
+  or answer key is reproduced, and no course asset is committed. No student work
+  and no textbook content.
+kind: verifiable
+domain: statistics
+system_prompt: >-
+  You are producing the answer key for an undergraduate introductory
+  business-statistics examination. Use exactly the convention, reference values
+  and rounding the item names. Put the final numeric answer alone on the last
+  line, with no units, no percent sign, no dollar sign, no label and no other
+  text on that line.
+scorer:
+  kind: numeric_match
+  tolerance: 0.001
+  normalisation:
+    take_last_line: true
+    strip: true
+    collapse_whitespace: true
+tags: [slo-benchmark, "slo:SLO2", "use-mode:capability", st260-test2-distributions-clt, st260, ladder-l2, statistics, probability-distributions, expected-value, calculation, quantitative-literacy]
+samples:
+  - id: probability-at-missing-outcome
+    input: |-
+      The number of service requests, X, that a help desk receives in a ten-minute window
+      has this probability distribution (one probability is missing):
+
+      | x    | 0    | 1    | 2    | 3   | 4    |
+      |------|------|------|------|-----|------|
+      | f(x) | 0.12 | 0.27 | 0.31 | ??? | 0.08 |
+
+      What is P(X = 3)? Round to four decimal places.
+    # 1 - (0.12+0.27+0.31+0.08) = 0.22.
+    # Key: 0.22 -> 0.2200
+    # Wrong (P(X=4)): 0.08, 0.14 away (tol 0.001).
+    target: "0.2200"
+    metadata: { skill: discrete-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: probability-at-least
+    input: |-
+      The number of service requests, X, that a help desk receives in a ten-minute window
+      has this probability distribution (one probability is missing):
+
+      | x    | 0    | 1    | 2    | 3   | 4    |
+      |------|------|------|------|-----|------|
+      | f(x) | 0.12 | 0.27 | 0.31 | ??? | 0.08 |
+
+      What is P(X >= 2)? Round to four decimal places.
+    # 0.31 + 0.22 + 0.08.
+    # Key: 0.61 -> 0.6100
+    # Wrong (P(X > 2)): 0.3, 0.31 away (tol 0.001).
+    # Wrong (ignoring missing): 0.39, 0.22 away (tol 0.001).
+    target: "0.6100"
+    metadata: { skill: discrete-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: probability-interval
+    input: |-
+      The number of service requests, X, that a help desk receives in a ten-minute window
+      has this probability distribution (one probability is missing):
+
+      | x    | 0    | 1    | 2    | 3   | 4    |
+      |------|------|------|------|-----|------|
+      | f(x) | 0.12 | 0.27 | 0.31 | ??? | 0.08 |
+
+      What is P(1 <= X <= 3)? Round to four decimal places.
+    # 0.27 + 0.31 + missing.
+    # Key: 0.8 -> 0.8000
+    # Wrong (strict inequalities): 0.31, 0.49 away (tol 0.001).
+    target: "0.8000"
+    metadata: { skill: discrete-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: expected-value-table
+    input: |-
+      The number of service requests, X, that a help desk receives in a ten-minute window
+      has this probability distribution (one probability is missing):
+
+      | x    | 0    | 1    | 2    | 3   | 4    |
+      |------|------|------|------|-----|------|
+      | f(x) | 0.12 | 0.27 | 0.31 | ??? | 0.08 |
+
+      What is the expected value E(X)? Round to four decimal places.
+    # sum x f(x).
+    # Key: 1.87 -> 1.8700
+    # Wrong (mean of the x values): 2, 0.13 away (tol 0.001).
+    target: "1.8700"
+    metadata: { skill: expected-value, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: population-variance-table
+    input: |-
+      The number of service requests, X, that a help desk receives in a ten-minute window
+      has this probability distribution (one probability is missing):
+
+      | x    | 0    | 1    | 2    | 3   | 4    |
+      |------|------|------|------|-----|------|
+      | f(x) | 0.12 | 0.27 | 0.31 | ??? | 0.08 |
+
+      What is the variance of X? Round to four decimal places.
+    # E(X) = 1.8700; sum (x - E)^2 f(x).
+    # Key: 1.2731 -> 1.2731
+    # Wrong (standard deviation): 1.12832, 0.1448 away (tol 0.001).
+    # Wrong (E(X^2) without subtracting): 4.77, 3.497 away (tol 0.001).
+    target: "1.2731"
+    metadata: { skill: variance, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: population-sd-table
+    input: |-
+      The number of service requests, X, that a help desk receives in a ten-minute window
+      has this probability distribution (one probability is missing):
+
+      | x    | 0    | 1    | 2    | 3   | 4    |
+      |------|------|------|------|-----|------|
+      | f(x) | 0.12 | 0.27 | 0.31 | ??? | 0.08 |
+
+      What is the standard deviation of X? Round to four decimal places.
+    # sqrt(1.27310).
+    # Key: 1.128317331 -> 1.1283
+    # Wrong (variance): 1.2731, 0.1448 away (tol 0.001).
+    target: "1.1283"
+    metadata: { skill: standard-deviation, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: expected-value-negative
+    input: |-
+      A school fundraiser sells $5 scratch cards. The net gain X (in dollars) for a buyer
+      has this distribution (one probability is missing):
+
+      | x    | -5   | 0    | 10   | 40  |
+      |------|------|------|------|-----|
+      | f(x) | 0.55 | 0.25 | 0.15 | ??? |
+
+      What is the expected net gain per card, E(X)? Round to four decimal places.
+    # missing 0.05; -5(0.55) + 0 + 10(0.15) + 40(0.05).
+    # Key: 0.75 -> 0.7500
+    # Wrong (ignoring the missing row): -1.25, 2 away (tol 0.001).
+    target: "0.7500"
+    metadata: { skill: expected-value, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: sd-net-gain
+    input: |-
+      A school fundraiser sells $5 scratch cards. The net gain X (in dollars) for a buyer
+      has this distribution (one probability is missing):
+
+      | x    | -5   | 0    | 10   | 40  |
+      |------|------|------|------|-----|
+      | f(x) | 0.55 | 0.25 | 0.15 | ??? |
+
+      What is the standard deviation of the net gain X? Round to four decimal places.
+    # E = 0.7500; Var = 108.18750.
+    # Key: 10.40132203 -> 10.4013
+    # Wrong (variance): 108.188, 97.79 away (tol 0.001).
+    target: "10.4013"
+    metadata: { skill: standard-deviation, provenance: synthetic, slo: SLO2, use_mode: capability }

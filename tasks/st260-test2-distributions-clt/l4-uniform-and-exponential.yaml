@@ -1,0 +1,130 @@
+# rung 4: continuous models with a closed-form CDF. Adds a SECOND STEP on most
+# items: turn a probability into an expected count over n occasions, or turn a
+# rate into a mean.
+version: 1
+id: st260-test2-distributions-clt/l4-uniform-and-exponential
+title: ST 260 Test 2 -- uniform and exponential probabilities and expected counts
+description: >
+  Eight items: uniform expected counts above a value and between two values,
+  uniform probabilities between and below, exponential expected counts below a
+  value and between two values, an exponential tail probability, and an
+  exponential probability where the rate (not the mean) is given. Tolerance
+  0.001 on four-decimal answers; the nearest wrong method is at least 0.0505
+  away.
+
+  Provenance: every scenario, data set, option and distractor was written for this
+  file. The skill targets derive from the course's Test 2 blueprint (ST 260,
+  Statistical Data Analysis), but no test or quiz stem, option, scenario, number
+  or answer key is reproduced, and no course asset is committed. No student work
+  and no textbook content.
+kind: verifiable
+domain: statistics
+system_prompt: >-
+  You are producing the answer key for an undergraduate introductory
+  business-statistics examination. Use exactly the convention, reference values
+  and rounding the item names. Put the final numeric answer alone on the last
+  line, with no units, no percent sign, no dollar sign, no label and no other
+  text on that line.
+scorer:
+  kind: numeric_match
+  tolerance: 0.001
+  normalisation:
+    take_last_line: true
+    strip: true
+    collapse_whitespace: true
+tags: [slo-benchmark, "slo:SLO2", "use-mode:capability", st260-test2-distributions-clt, st260, ladder-l4, statistics, probability-distributions, continuous-distributions, calculation, quantitative-literacy]
+samples:
+  - id: uniform-expected-count-above
+    input: |-
+      The price of a refurbished tablet on a resale site is uniformly distributed
+      between $24 and $39. If a buyer purchases 45 refurbished tablets at random, how
+      many of them would the buyer expect to cost more than $34.50? Round to four
+      decimal places.
+    # 45 * (39-34.5)/15.
+    # Key: 13.5 -> 13.5000
+    # Wrong (below instead of above): 31.5, 18 away (tol 0.001).
+    # Wrong (probability only): 0.3, 13.2 away (tol 0.001).
+    target: "13.5000"
+    metadata: { skill: uniform, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: uniform-probability-between
+    input: |-
+      The run time of a phone battery on one charge is uniformly distributed between
+      2.0 and 9.5 hours. What is the probability that a battery runs between 4.2 and
+      6.0 hours? Round to four decimal places.
+    # (6.0-4.2)/(9.5-2.0).
+    # Key: 0.24 -> 0.2400
+    # Wrong (divide by upper limit): 0.189474, 0.05053 away (tol 0.001).
+    target: "0.2400"
+    metadata: { skill: uniform, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: uniform-expected-count-between
+    input: |-
+      The daily closing price of a thinly traded share is uniformly distributed
+      between $61 and $77. On 80 randomly chosen trading days, on how many days would
+      you expect the closing price to fall between $65 and $70? Round to four decimal
+      places.
+    # 80 * (70-65)/(77-61).
+    # Key: 25 -> 25.0000
+    # Wrong (probability only): 0.3125, 24.69 away (tol 0.001).
+    target: "25.0000"
+    metadata: { skill: uniform, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: exponential-expected-count-below
+    input: |-
+      The time between arrivals at a pharmacy drive-through follows an exponential
+      distribution with a mean of 6 minutes. Over the next 80 gaps between arrivals,
+      how many would you expect to be shorter than 4 minutes? Round to four decimal
+      places.
+    # 80 (1 - e^(-4/6)).
+    # Key: 38.92663048 -> 38.9266
+    # Wrong (rate used as mean): 80, 41.07 away (tol 0.001).
+    # Wrong (above instead): 41.0734, 2.147 away (tol 0.001).
+    target: "38.9266"
+    metadata: { skill: exponential, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: exponential-probability-above
+    input: |-
+      Repair times for a delivery van are exponentially distributed, averaging 2.5
+      hours. What is the probability that a repair takes longer
+      than 4 hours? Round to four decimal places.
+    # e^(-4/2.5).
+    # Key: 0.201896518 -> 0.2019
+    # Wrong (complement): 0.798103, 0.5962 away (tol 0.001).
+    target: "0.2019"
+    metadata: { skill: exponential, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: exponential-expected-count-between
+    input: |-
+      Hold times on a pharmacy refill line are exponentially distributed with a mean
+      of 12 minutes. Of the next 50
+      callers, how many would you expect to wait between 5 and 15 minutes? Round to four
+      decimal places.
+    # 50 (e^(-5/12) - e^(-15/12)).
+    # Key: 18.63679167 -> 18.6368
+    # Wrong (probability only): 0.372736, 18.26 away (tol 0.001).
+    target: "18.6368"
+    metadata: { skill: exponential, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: exponential-from-rate
+    input: |-
+      Emails reach a shared inbox at an average rate of 0.4 per minute, so the time
+      between emails is exponentially distributed with that rate. What is the
+      probability that the next email arrives within 1.5 minutes? Round to four
+      decimal places.
+    # mean = 1/0.4 = 2.5 min; 1 - e^(-1.5/2.5).
+    # Key: 0.4511883639 -> 0.4512
+    # Wrong (rate taken as mean): 0.976482, 0.5253 away (tol 0.001).
+    target: "0.4512"
+    metadata: { skill: exponential, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: uniform-probability-below
+    input: |-
+      A bus is equally likely to arrive at any moment between 0 and 18 minutes after a
+      rider reaches the stop. What is the probability that the rider waits less than
+      5.4 minutes? Round to four decimal places.
+    # 5.4/18.
+    # Key: 0.3 -> 0.3000
+    # Wrong (complement): 0.7, 0.4 away (tol 0.001).
+    target: "0.3000"
+    metadata: { skill: uniform, provenance: synthetic, slo: SLO2, use_mode: capability }

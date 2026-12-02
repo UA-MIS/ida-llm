@@ -6,19 +6,20 @@ module exists to guarantee is that the three failures nothing else would notice
 are REJECTED:
 
 * a class neither file can name -- it would render as a nameless column;
-* a coverage course no major claims -- ``MIS 200`` and ``OM 300`` are the only
-  classes in the product with a scored benchmark behind them, and an edit that
-  dropped either from every class list would empty a populated path silently;
+* a coverage course no major claims -- ``MIS 200``, ``OM 300`` and ``ST 260`` are
+  the only classes in the product with a scored benchmark behind them, and an edit
+  that dropped any of them from every class list would empty a populated path
+  silently;
 * a ``task_families`` entry naming a family the catalogue does not have -- the
   class then matches no result, reads "not measured yet" forever, and looks
   exactly like a class nobody has got round to running.
 
 And one about the shape of the data itself: ``task_families`` is what makes a
 class's score a claim about THAT CLASS.  Results are filed by outcome, so
-without it, running the MIS 200 or OM 300 exam families would light up every
-course the map marks against SLO1, SLO2 or SLO9 with a score from a class none
-of them is.  :func:`test_only_the_two_measured_classes_claim_task_families_today`
-pins the fact that exactly two classes do, so the day a third is added it is a
+without it, running the MIS 200, OM 300 or ST 260 exam families would light up
+every course the map marks against SLO1, SLO2 or SLO9 with a score from a class
+none of them is.  :func:`test_only_the_three_measured_classes_claim_task_families_today`
+pins the fact that exactly three classes do, so the day a fourth is added it is a
 deliberate edit rather than a side effect.
 """
 
@@ -115,7 +116,7 @@ def test_mis_200_is_owned_by_the_mis_major(majors: Majors) -> None:
     assert owner.id == "management-information-systems"
 
 
-def test_only_the_two_measured_classes_claim_task_families_today(majors: Majors) -> None:
+def test_only_the_three_measured_classes_claim_task_families_today(majors: Majors) -> None:
     claiming = [
         (major.id, entry.course)
         for major in majors.majors
@@ -123,10 +124,11 @@ def test_only_the_two_measured_classes_claim_task_families_today(majors: Majors)
         if entry.task_families
     ]
     assert claiming == [
+        ("business-statistics", "ST 260"),
         ("management-information-systems", "MIS 200"),
         ("operations-management", "OM 300"),
     ], (
-        "a third class now claims task families. That is a real product change -- "
+        "a fourth class now claims task families. That is a real product change -- "
         "another class can show a score -- so update this test deliberately rather "
         "than deleting it."
     )
@@ -147,6 +149,19 @@ def test_om_300_claims_exactly_its_four_exam_families(majors: Majors) -> None:
     # under two course headings.
     owned = [f for m in majors.majors for c in m.classes for f in c.task_families]
     assert len(owned) == len(set(owned))
+
+
+def test_st_260_claims_exactly_its_four_test_families(majors: Majors) -> None:
+    owner = majors.major_for_course("ST 260")
+    assert owner is not None
+    assert owner.id == "business-statistics"
+    entry = next(e for e in owner.classes if e.course == "ST 260")
+    assert entry.task_families == [
+        "st260-test1-data-probability",
+        "st260-test2-distributions-clt",
+        "st260-test3-inference-regression",
+        "st260-final-cumulative",
+    ]
 
 
 def test_the_catalog_title_supersedes_the_maps_abbreviation(

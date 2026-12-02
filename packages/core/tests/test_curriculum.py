@@ -114,6 +114,16 @@ class TestTheShippedCurriculum:
         }
         assert curriculum.is_assessment_point("OM 300", "SLO2")
 
+    def test_st_260_marks_the_outcomes_its_test_families_file_under(
+        self, curriculum: CurriculumMap
+    ) -> None:
+        """ST 260's four test families file under SLO2 (calculations) and SLO9
+        (concepts); both must be outcomes the map actually marks for the course."""
+        levels = curriculum.outcomes_for_course("ST 260")
+        assert levels["SLO2"] == CoverageLevel.ASSESSMENT_POINT
+        assert levels["SLO9"] == CoverageLevel.INTRODUCED
+        assert curriculum.is_assessment_point("ST 260", "SLO2")
+
     def test_every_benchmarkable_outcome_is_taught_somewhere(
         self, curriculum: CurriculumMap
     ) -> None:
@@ -300,6 +310,18 @@ class TestCheckTaskTags:
         ``mis200-*`` is, so a task that lost its tags there must fail loudly."""
         spec = _task(
             id="om300-exam1-ops-forecasting/l3-productivity",
+            tags=[],
+            samples=[{"id": "s1", "input": "q", "target": "a"}],
+        )
+        assert any("lost its tags" in p for p in check_task_tags(spec, curriculum))
+
+    def test_an_untagged_st260_task_is_rejected_like_an_untagged_om300_one(
+        self, curriculum: CurriculumMap
+    ) -> None:
+        """``st260-*`` is a course-specific benchmark family exactly as
+        ``om300-*`` is, so a task that lost its tags there must fail loudly."""
+        spec = _task(
+            id="st260-test2-distributions-clt/l3-binomial",
             tags=[],
             samples=[{"id": "s1", "input": "q", "target": "a"}],
         )

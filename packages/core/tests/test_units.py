@@ -62,6 +62,18 @@ def test_mis200_keeps_its_five_units_in_course_order() -> None:
     assert units[2].families == ["mis200-spreadsheet-formulas"]
 
 
+def test_st260_has_four_units_one_per_test_in_course_order() -> None:
+    units = load_units(REPO / "curriculum" / "units.yaml")["ST 260"]
+    assert [u.n for u in units] == [1, 2, 3, 4]
+    assert [u.families for u in units] == [
+        ["st260-test1-data-probability"],
+        ["st260-test2-distributions-clt"],
+        ["st260-test3-inference-regression"],
+        ["st260-final-cumulative"],
+    ]
+    assert units[3].title == "Cumulative final"
+
+
 def _unit(key: str, n: int, families: list[str]) -> Unit:
     return Unit(key=key, n=n, title=key.title(), families=families)
 

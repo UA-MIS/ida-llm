@@ -1,0 +1,143 @@
+# rung 5: probability from counts and from a sample space. Adds an IMPLIED
+# QUANTITY (a missing outcome probability, a reduced denominator).
+version: 1
+id: st260-test1-data-probability/l5-basic-and-set-probability
+title: ST 260 Test 1 -- simple, conditional and set-theory probability
+description: >
+  Seven items: a simple probability and a conditional probability (excluding a
+  category) from a count table; then, on one shared six-outcome sample space
+  with one outcome's probability left for the solver to infer, an event
+  probability, a union, an intersection, a complement and a conditional
+  probability. Tolerance 0.001: the set items are exact at two decimals and
+  the ratio items ask for four; the nearest wrong method is at least 0.0164 away
+  on every item.
+
+  Provenance: every scenario, data set, option and distractor was written for this
+  file. The skill targets derive from the course's Test 1 blueprint (ST 260,
+  Statistical Data Analysis), but no test or quiz stem, option, scenario, number
+  or answer key is reproduced, and no course asset is committed. No student work
+  and no textbook content.
+kind: verifiable
+domain: statistics
+system_prompt: >-
+  You are producing the answer key for an undergraduate introductory
+  business-statistics examination. Use exactly the convention, reference values
+  and rounding the item names. Put the final numeric answer alone on the last
+  line, with no units, no percent sign, no dollar sign, no label and no other
+  text on that line.
+scorer:
+  kind: numeric_match
+  tolerance: 0.001
+  normalisation:
+    take_last_line: true
+    strip: true
+    collapse_whitespace: true
+tags: [slo-benchmark, "slo:SLO2", "use-mode:capability", st260-test1-data-probability, st260, ladder-l5, statistics, probability, calculation, quantitative-literacy]
+samples:
+  - id: simple-probability-from-counts
+    input: |-
+      A phone retailer recorded the plan chosen by each new customer last quarter:
+
+      | Plan     | Customers |
+      |----------|-----------|
+      | Basic    | 214       |
+      | Plus     | 167       |
+      | Family   | 302       |
+      | Prepaid  | 129       |
+      | Business | 88        |
+
+      What is the probability that a randomly chosen new customer picked the Family
+      plan? Round to four decimal places.
+    # total 900; 302/900.
+    # Key: 0.3355555556 -> 0.3356
+    # Wrong (out of the other plans): 0.505017, 0.1695 away (tol 0.001).
+    target: "0.3356"
+    metadata: { skill: simple-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: conditional-excluding-category
+    input: |-
+      A phone retailer recorded the plan chosen by each new customer last quarter:
+
+      | Plan     | Customers |
+      |----------|-----------|
+      | Basic    | 214       |
+      | Plus     | 167       |
+      | Family   | 302       |
+      | Prepaid  | 129       |
+      | Business | 88        |
+
+      Given that a randomly chosen new customer did not pick the Prepaid plan, what is
+      the probability that the customer picked the Business plan? Round to four
+      decimal places.
+    # 88 / (900 - 129).
+    # Key: 0.1141374838 -> 0.1141
+    # Wrong (unconditional): 0.0977778, 0.01636 away (tol 0.001).
+    target: "0.1141"
+    metadata: { skill: conditional-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: event-probability-missing-outcome
+    input: |-
+      A sample space has six outcomes, O1 to O6, with P(O1) = 0.14, P(O2) = 0.09, P(O3) =
+      0.22, P(O4) = 0.17 and P(O5) = 0.11; P(O6) is not given. Define the events A = {O1,
+      O4, O6} and B = {O2, O4, O5}.
+
+      What is P(A)? Round to two decimal places.
+    # P(O6) = 1 - 0.73 = 0.27; P(A) = 0.14 + 0.17 + 0.27.
+    # Key: 0.58 -> 0.58
+    # Wrong (ignoring O6): 0.31, 0.27 away (tol 0.001).
+    target: "0.58"
+    metadata: { skill: sample-space, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: union-of-events
+    input: |-
+      A sample space has six outcomes, O1 to O6, with P(O1) = 0.14, P(O2) = 0.09, P(O3) =
+      0.22, P(O4) = 0.17 and P(O5) = 0.11; P(O6) is not given. Define the events A = {O1,
+      O4, O6} and B = {O2, O4, O5}.
+
+      What is P(A or B), the probability of the union? Round to two decimal places.
+    # A u B = O1,O2,O4,O5,O6: 1 - P(O3) = 0.78.
+    # Key: 0.78 -> 0.78
+    # Wrong (P(A)+P(B) double counting O4): 0.95, 0.17 away (tol 0.001).
+    target: "0.78"
+    metadata: { skill: set-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: intersection-of-events
+    input: |-
+      A sample space has six outcomes, O1 to O6, with P(O1) = 0.14, P(O2) = 0.09, P(O3) =
+      0.22, P(O4) = 0.17 and P(O5) = 0.11; P(O6) is not given. Define the events A = {O1,
+      O4, O6} and B = {O2, O4, O5}.
+
+      What is P(A and B), the probability of the intersection? Round to two decimal places.
+    # A n B = {O4}.
+    # Key: 0.17 -> 0.17
+    # Wrong (P(A)P(B)): 0.2146, 0.0446 away (tol 0.001).
+    target: "0.17"
+    metadata: { skill: set-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: complement-of-event
+    input: |-
+      A sample space has six outcomes, O1 to O6, with P(O1) = 0.14, P(O2) = 0.09, P(O3) =
+      0.22, P(O4) = 0.17 and P(O5) = 0.11; P(O6) is not given. Define the events A = {O1,
+      O4, O6} and B = {O2, O4, O5}.
+
+      What is the probability of the complement of B? Round to two decimal places.
+    # P(B) = 0.37; 1 - P(B).
+    # Key: 0.63 -> 0.63
+    # Wrong (P(B)): 0.37, 0.26 away (tol 0.001).
+    target: "0.63"
+    metadata: { skill: set-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
+
+  - id: conditional-within-event
+    input: |-
+      A sample space has six outcomes, O1 to O6, with P(O1) = 0.14, P(O2) = 0.09, P(O3) =
+      0.22, P(O4) = 0.17 and P(O5) = 0.11; P(O6) is not given. Define the events A = {O1,
+      O4, O6} and B = {O2, O4, O5}.
+
+      What is P(O4 | A), the probability of O4 given that A occurs? Round to four decimal
+      places.
+    # 0.17 / 0.58.
+    # Key: 0.2931034483 -> 0.2931
+    # Wrong (P(O4)): 0.17, 0.1231 away (tol 0.001).
+    # Wrong (P(O4)/P(B)): 0.459459, 0.1664 away (tol 0.001).
+    target: "0.2931"
+    metadata: { skill: conditional-probability, provenance: synthetic, slo: SLO2, use_mode: capability }
