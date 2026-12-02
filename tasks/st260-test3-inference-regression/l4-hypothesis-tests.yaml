@@ -41,8 +41,8 @@ samples:
 
       Consider H0: mu <= 120 versus HA: mu > 120, tested with a z test at alpha = 0.05.
       A sample of 50 has mean 123.1, and the population standard deviation is 11. What
-      is the critical value (where the rejection region begins)? Round to four decimal
-      places.
+      is the critical value on the z scale (the value of the z test statistic where the
+      rejection region begins)? Round to four decimal places.
     # Right tail, alpha .05 -> z_.95.
     # Key: 1.6449 -> 1.6449
     # Wrong (two-tailed value): 1.96, 0.3151 away (tol 0.001).
